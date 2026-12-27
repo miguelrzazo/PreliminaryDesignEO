@@ -2,7 +2,7 @@
 
 An aerospace engineering bachelor's thesis on the preliminary design of a small-satellite constellation for CO₂/O₂ observation over the continental United States. The project connects optical performance and regional coverage requirements to orbit selection, spacecraft mass, propulsion, communications and onboard storage.
 
-**[Read the latest built thesis (PDF, in Spanish)](TFG_Miguel_Rosa.pdf)** — 210 pages, built on 9 November 2026.
+**[Read the latest built thesis (PDF, in Spanish)](TFG_Miguel_Rosa.pdf)** — 210 pages, built on 27 December 2026.
 
 MATLAB supplies the thesis calculations. A later Python/Orekit extension recomputes the design trade space and explores the resulting mission through propagated orbits and interactive visualizations. Its orbital coverage model is evaluated separately from the thesis model.
 
