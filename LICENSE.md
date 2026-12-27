@@ -2,7 +2,7 @@
 
 ## Source code (MIT License)
 
-The source code in this repository — everything under `MATLAB_Code/` and `python/` — is released under the MIT License:
+The source code under `MATLAB_Code/` and `python/`, except the third-party files listed in the next section, is released under the MIT License:
 
 > Copyright (c) 2026 Miguel Rosa Zazo
 >
@@ -23,6 +23,25 @@ The source code in this repository — everything under `MATLAB_Code/` and `pyth
 > LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 > OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 > SOFTWARE.
+
+## RevisitTime toolkit (GPL-3.0-or-later)
+
+`MATLAB_Code/` includes files from
+[RevisitTime](https://github.com/nhcrisp/RevisitTime), copyright (C) 2017 The
+University of Manchester, written by Nicholas H. Crisp and Sabrina Livadiotti:
+
+- `RevisitCalc.m`, `RevisitGrid.m`, `RevisitPlots.m`, `ReShape.m`,
+  `calcTheta.m` and `listPasses.m`, in both `MATLAB_Code/lib/` and
+  `MATLAB_Code/legacy/Analitical model with wrapper 1.5/`.
+
+These files are licensed under the GNU General Public License, version 3 or any
+later version. They are not covered by the MIT License above. The full text is
+in [LICENSES/GPL-3.0.txt](LICENSES/GPL-3.0.txt). `lib/RevisitCalc.m` was modified
+for this project; the change is noted in the file.
+
+The MATLAB coverage analysis calls this toolkit. Anyone who redistributes that
+analysis together with the toolkit must comply with the GPL for the combined
+work. The code under `python/` does not use RevisitTime.
 
 ## Thesis text and figures (all rights reserved)
 

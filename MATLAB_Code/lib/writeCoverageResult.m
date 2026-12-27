@@ -6,7 +6,7 @@ assert(isequal(size(coverageGrid_days), [numel(altitudes_km), numel(swaths_km)])
     'eo:CoverageAxes', 'Coverage matrix dimensions do not match its axes.');
 outputDirectory = 'coverage';
 if ~exist(outputDirectory, 'dir'), mkdir(outputDirectory); end
-figureHandle = figure('Visible', 'off');
+figureHandle = figure('Visible', 'off', 'Theme', 'light');
 figureCleanup = onCleanup(@() closeIfOpen(figureHandle));
 imageHandle = imagesc(swaths_km, altitudes_km, coverageGrid_days);
 set(imageHandle, 'AlphaData', ~isnan(coverageGrid_days));

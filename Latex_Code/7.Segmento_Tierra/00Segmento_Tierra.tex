@@ -7,7 +7,7 @@ Para asegurar el cumplimiento de los objetivos de la misión, resulta imprescind
 
 Se parte de la configuración seleccionada en los capítulos anteriores con la región de interés definida mediante la caja geográfica \(25^\circ\leq\varphi\leq49^\circ\) y \(-125^\circ\leq\lambda\leq-66^\circ\), que representa el territorio continental de EE. UU. en el modelo de cobertura.
 
-El sensor \textit{pushbroom} genera una línea de imagen mientras avanza sobre la traza. Para cada satélite \(i\), el programa propaga la órbita durante una semana con un paso temporal de 10 s y suma la longitud de los segmentos de traza contenidos en la región de interés. La longitud resultante se denomina \(L_i\).
+El sensor \textit{pushbroom} genera una línea de imagen mientras avanza sobre la traza. Para cada satélite \(i\), el programa propaga la órbita durante una semana con un paso temporal de 10 s y suma la longitud de los segmentos de traza contenidos en la región de interés. Solo se cuentan los segmentos ascendentes, que son los diurnos; en las pasadas descendentes el instrumento no adquiere datos. La longitud resultante se denomina \(L_i\).
 
 El programa utiliza un escenario de \textit{Aerospace Toolbox} en MATLAB para propagar las órbitas durante siete días. La función obtiene la posición geográfica de cada satélite con un paso de 10 s. A continuación, el programa analiza cada par de posiciones consecutivas, recorta el segmento a la caja geográfica definida y calcula la distancia entre los extremos recortados mediante la fórmula de Haversine:
 \begin{equation}
@@ -29,7 +29,7 @@ N_{\text{líneas},i}=\frac{L_i}{\mathrm{GSD}},
 N_{\text{píxeles/línea}}=\frac{W}{\mathrm{GSD}},
 \label{eq:data_pixels}
 \end{equation}
-expresando las longitudes en las mismas unidades, con \(W=240\) km. Se utilizan 1500 píxeles por telescopio, 3000 por línea combinada, y tres bandas espectrales. El volumen de datos brutos de cada satélite es
+expresando las longitudes en las mismas unidades, con \(W=280\) km. Se utilizan 1750 píxeles por telescopio, 3500 por línea combinada, y tres bandas espectrales. El volumen de datos brutos de cada satélite es
 \begin{equation}
 D_i=N_{\text{líneas},i}
 N_{\text{píxeles/línea}}
@@ -48,10 +48,10 @@ La simulación obtiene los siguientes volúmenes semanales:
 \toprule
 Satélite & Datos brutos [GB] \\
 \midrule
-1 & 16,133 \\
-2 & 15,391 \\
+1 & 8,828 \\
+2 & 8,767 \\
 \midrule
-\textbf{Total} & \textbf{31,524} \\
+\textbf{Total} & \textbf{17,595} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -80,7 +80,7 @@ Se consideran cuatro alternativas para la estación de Tierra:
 
 El programa propaga los dos satélites durante una semana con el escenario creado en \textit{Aerospace Toolbox} para calcular el tiempo de contacto. La estación se modela en Fairbanks, con coordenadas \(64,84^\circ\mathrm{N}\) y \(-147,712^\circ\), y una elevación mínima de \(10^\circ\). El cálculo obtiene los intervalos de acceso de cada satélite por separado.
 
-El tiempo de contacto semanal es de \(25\,690\) s para el satélite 1 y de \(25\,640\) s para el satélite 2.
+El tiempo de contacto semanal es de \(32\,100\) s para el satélite 1 y de \(32\,490\) s para el satélite 2.
 
 \section{Tasa mínima de descarga}
 \label{sec:downlink}
@@ -104,15 +104,15 @@ R_{\min}=\max\left(R_{\min,1},R_{\min,2}\right).
 \toprule
 Satélite & Datos [GB] & Contacto [s] & \(R_{\min}\) [Mbps] \\
 \midrule
-1 & 16,133 & 25\,690 & 5,024 \\
-2 & 15,391 & 25\,640 & 4,802 \\
+1 & 8,828 & 32\,100 & 2,200 \\
+2 & 8,767 & 32\,490 & 2,159 \\
 \midrule
-\textbf{Requisito del enlace} & & & \textbf{5,024} \\
+\textbf{Requisito del enlace} & & & \textbf{2,200} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Por tanto, el enlace debe proporcionar al menos \(5,024\) Mbps durante los contactos útiles del satélite más restrictivo. Esta tasa constituye el requisito mínimo de diseño y se calcula antes de seleccionar la banda de comunicaciones.
+Por tanto, el enlace debe proporcionar al menos \(2,200\) Mbps durante los contactos útiles del satélite más restrictivo. Esta tasa constituye el requisito mínimo de diseño y se calcula antes de seleccionar la banda de comunicaciones.
 
 \section{Selección de la banda de enlace}
 
@@ -135,17 +135,17 @@ Ka  & \(27\)--\(40\) GHz & \(100\)--\(3500\) Mbps \\
 \end{table}
 
 
-Se selecciona la banda S porque es la opción de menor frecuencia que cumple el requisito de \(5,596\) Mbps. Esta decisión reduce la potencia eléctrica, la masa y el coste del sistema frente a una solución en banda X o Ka. La banda S también permite integrar los datos científicos con la telemetría y el telecomando mediante multiplexación temporal. La tasa de TM/TC es mucho menor que la tasa científica y no modifica el requisito calculado. Fairbanks dispone de antenas en banda S para este tipo de servicio \cite{ASF2025_NSN,noaa_fairbanks_2023}.
+Se selecciona la banda S porque es la opción de menor frecuencia que cumple el requisito de \(2,200\) Mbps. Esta decisión reduce la potencia eléctrica, la masa y el coste del sistema frente a una solución en banda X o Ka. La banda S también permite integrar los datos científicos con la telemetría y el telecomando mediante multiplexación temporal. La tasa de TM/TC es mucho menor que la tasa científica y no modifica el requisito calculado. Fairbanks dispone de antenas en banda S para este tipo de servicio \cite{ASF2025_NSN,noaa_fairbanks_2023}.
 
 \subsection{Velocidad adoptada del enlace}
 
 Se adopta una tasa nominal de \(10\) Mbps como hipótesis de dimensionado preliminar. Esta tasa se fija después de calcular la tasa mínima:
 \begin{equation}
 M_R=\frac{R_{\mathrm{adoptada}}}{R_{\min}}
-    =\frac{10}{5,024}\approx 1,99.
+    =\frac{10}{2,200}\approx 4,55.
 \label{eq:downlink_margin}
 \end{equation}
-La tasa adoptada supera en un 99\% la mínima exigida y permite transmitir los datos científicos, la telemetría y el telecomando durante los contactos disponibles.
+La tasa adoptada es 4,5 veces la mínima exigida y permite transmitir los datos científicos, la telemetría y el telecomando durante los contactos disponibles.
 
 \subsubsection{Gestión de la memoria de a bordo}
 
@@ -159,4 +159,4 @@ Por último, se modela el estado de la memoria de cada satélite a lo largo del 
     \label{fig:memoria_satelites}
 \end{figure}
 
-Se observa que, aunque existen periodos donde los satélites no tienen contacto con la estación durante varias horas, una memoria de apenas 2 GB es más que suficiente para almacenar estos datos. Convendría ampliar este límite a 4 GB o incluso más. Las tecnologías actuales de discos de estado sólido SSD permiten un almacenamiento muy superior a este sin una penalización significativa del peso o coste. Esto permitiría almacenar los datos en el caso de pérdidas de conexión temporales o periodos de mantenimiento en la estación de Tierra, dando así una mayor robustez a la misión.
+Se observa que, aunque existen periodos donde los satélites no tienen contacto con la estación durante varias horas, el máximo almacenado es de 0,65 GB y una memoria de apenas 2 GB es más que suficiente. Convendría ampliar este límite a 4 GB o incluso más. Las tecnologías actuales de discos de estado sólido SSD permiten un almacenamiento muy superior a este sin una penalización significativa del peso o coste. Esto permitiría almacenar los datos en el caso de pérdidas de conexión temporales o periodos de mantenimiento en la estación de Tierra, dando así una mayor robustez a la misión.

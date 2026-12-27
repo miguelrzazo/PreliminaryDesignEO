@@ -14,7 +14,7 @@ function writeSelectionCase(selection,altitudes_km,telescopeNames,satelliteConfi
     configurationName = sprintf('%dsat_%dtel',satelliteCount,telescopeCount);
     viableDiameters_mm = selection{configurationIndex}.viableDiameters_mm;
     theoreticalDiameters_mm = selection{configurationIndex}.theoreticalDiameters_mm;
-    theoreticalFigure = figure('Position', [100, 100, 900, 700], 'Visible', 'off');
+    theoreticalFigure = figure('Position', [100, 100, 900, 700], 'Visible', 'off', 'Theme', 'light');
     theoreticalFigureCleanup = onCleanup(@() closeStudyFigure(theoreticalFigure));
     configurationTitle = sprintf('Configuracion: %d satelite(s), %d telescopio(s) por satelite', satelliteCount, telescopeCount);
     for detectorIndex = 1:3
@@ -38,7 +38,7 @@ function writeSelectionCase(selection,altitudes_km,telescopeNames,satelliteConfi
     saveas(theoreticalFigure, [theoreticalPlotPrefix '.jpg']);
     exportgraphics(theoreticalFigure, [theoreticalPlotPrefix '.pdf'], 'ContentType', 'vector');
     close(theoreticalFigure);
-    mainFigure = figure('Position', [100, 100, 900, 700], 'Visible', 'off');
+    mainFigure = figure('Position', [100, 100, 900, 700], 'Visible', 'off', 'Theme', 'light');
     mainFigureCleanup = onCleanup(@() closeStudyFigure(mainFigure));
     for detectorIndex = 1:3
         subplot(3, 1, detectorIndex);
@@ -64,7 +64,7 @@ function writeSelectionCase(selection,altitudes_km,telescopeNames,satelliteConfi
     exportgraphics(mainFigure, [mainPlotPrefix '.pdf'], 'ContentType', 'vector');
     close(mainFigure);
     if length(telescopeNames) >= 1
-        refractiveFigure = figure('Position', [100, 100, 700, 500], 'Visible', 'off');
+        refractiveFigure = figure('Position', [100, 100, 700, 500], 'Visible', 'off', 'Theme', 'light');
         refractiveFigureCleanup = onCleanup(@() closeStudyFigure(refractiveFigure));
         hold on;
         colors = {'r', 'g', 'b'};

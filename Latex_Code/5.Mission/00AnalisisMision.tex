@@ -1,4 +1,4 @@
-\chapter{Determinación de la solución óptima}
+\chapter{Determinación de la solución óptima}\label{ch:mision}
 \minitoc
 
 Para evaluar la mejor solución y determinar la altura orbital óptima, se realiza una simulación que estima la masa total de las posibles soluciones de satélite. El cálculo separa la masa seca de la masa de combustible para no mezclar salidas de naturaleza distinta. El procedimiento es el siguiente:
@@ -86,11 +86,11 @@ combustible}\label{sec:deltav}
 
 La cobertura y el dimensionado del instrumento se calculan a la altura nominal \(h_{\mathrm{nom}}\). El mantenimiento orbital utiliza una banda alrededor de esa altura:
 \begin{equation}
-h_{\min}=0{,}98h_{\mathrm{nom}},\qquad
-h_{\max}=1{,}02h_{\mathrm{nom}}.
+h_{\min}=h_{\mathrm{nom}}-0{,}5\ \mathrm{km},\qquad
+h_{\max}=h_{\mathrm{nom}}+0{,}5\ \mathrm{km}.
 \label{eq:maintenance_band}
 \end{equation}
-Cada ciclo comienza en \(h_{\max}\). El satélite desciende hasta \(h_{\min}\) y ejecuta una maniobra que lo devuelve a \(h_{\max}\).
+La banda es estrecha porque la cobertura depende de que la traza se repita: al alejarse de la altura nominal las trazas se desplazan y, a menos de 1 km por encima, la revisita ya supera los siete días. En el barrido se mantiene la misma proporción respecto a la altura en todos los candidatos. Cada ciclo comienza en \(h_{\max}\). El satélite desciende hasta \(h_{\min}\) y ejecuta una maniobra que lo devuelve a \(h_{\max}\).
 
 El código calcula el tiempo de cada ciclo a partir de la ley de decaimiento de la ecuación~\eqref{eq:dadt}. Divide el intervalo entre \(h_{\min}\) y \(h_{\max}\) en los tramos definidos por la tabla atmosférica y evalúa la integral en cada uno de ellos. El tiempo de ciclo resulta
 \begin{equation}
@@ -122,7 +122,7 @@ El incremento de velocidad por maniobra es
 
 El número de maniobras se obtiene a partir del tiempo de ciclo:
 \begin{equation}
-N=\left\lfloor\frac{T_{\text{misión}}-\operatorname{eps}(T_{\text{misión}})}{T_{\mathrm{ciclo}}}\right\rfloor,
+N=\left\lfloor\frac{T_{\text{misión}}}{T_{\mathrm{ciclo}}}\right\rfloor,
 \qquad
 \Delta v_{\mathrm{tot}}=N\Delta v_{\mathrm{ciclo}},
 \label{eq:number_of_impulses}
@@ -155,9 +155,9 @@ El programa aplica este cálculo a cada altura y a cada configuración que super
     \label{fig:masa_desglose}
 \end{figure}
 
-El mínimo de masa de selección entre las soluciones viables del barrido corresponde a \textbf{690 km} y a un diámetro de pupila de \textbf{38 mm}. Por satélite se obtienen \(m_{\mathrm{seca}}=3{,}342\ \mathrm{kg}\) y \(m_{\mathrm{prop,mant}}=0{,}0503\ \mathrm{kg}\), cuya suma es \(m_{\mathrm{sel}}=3{,}392\ \mathrm{kg}\). La constelación suma \(6{,}784\ \mathrm{kg}\) antes de añadir la reserva de fin de misión. Esta selección minimiza masa seca más propulsante de mantenimiento.
+El mínimo de masa de selección entre las soluciones viables del barrido corresponde a \textbf{820 km} y a un diámetro de pupila de \textbf{45 mm}. Por satélite se obtienen \(m_{\mathrm{seca}}=5{,}550\ \mathrm{kg}\) y \(m_{\mathrm{prop,mant}}=0{,}0176\ \mathrm{kg}\), cuya suma es \(m_{\mathrm{sel}}=5{,}567\ \mathrm{kg}\). La constelación suma \(11{,}134\ \mathrm{kg}\) antes de añadir la reserva de fin de misión. Esta selección minimiza masa seca más propulsante de mantenimiento.
 
-El \(\Delta V_{\mathrm{mant}}\) acumulado en ocho años es \textbf{29,325 m/s}, con \textbf{dos maniobras de mantenimiento}. Cada transferencia de Hohmann requiere dos encendidos.
+El \(\Delta V_{\mathrm{mant}}\) acumulado en ocho años es \textbf{6,203 m/s}, con \textbf{doce maniobras de mantenimiento}, una cada ocho meses aproximadamente. A 820 km la densidad atmosférica es muy baja y cada maniobra solo recupera 1 km de altura. Cada transferencia de Hohmann requiere dos encendidos.
 
 La configuración final de la instrumentación, una vez calculados los parámetros restantes descritos previamente, se dispone de la siguiente manera:
 \clearpage
@@ -213,11 +213,11 @@ La configuración final de la instrumentación, una vez calculados los parámetr
     \end{subfigure}
 \end{figure}
 
-El \textit{swath} adquirido es \(W=240\ \mathrm{km}\), frente a los \(243{,}331\ \mathrm{km}\) disponibles por FoV combinado en el modelo. El solapamiento del 5\% se aplica al ancho adquirido, de modo que \(W_{\mathrm{ef}}=228\ \mathrm{km}\). Cada detector H2RG dispone de 2048 píxeles por línea, pero se utilizan 1500 por telescopio:
+El \textit{swath} adquirido es \(W=280\ \mathrm{km}\), frente a los \(289{,}176\ \mathrm{km}\) disponibles por FoV combinado en el modelo. El solapamiento del 5\% se aplica al ancho adquirido, de modo que \(W_{\mathrm{ef}}=266\ \mathrm{km}\). Cada detector H2RG dispone de 2048 píxeles por línea, pero se utilizan 1750 por telescopio:
 \[
-N_{\mathrm{pix,activo}}=\frac{240\,000}{2\cdot80}=1500.
+N_{\mathrm{pix,activo}}=\frac{280\,000}{2\cdot80}=1750.
 \]
-Los dos telescopios aportan, por tanto, 3000 píxeles por línea combinada. La distancia focal es \(155{,}25\ \mathrm{mm}\), la relación focal es \(f/4{,}09\), la MTF en \(2{,}01\ \mu\mathrm{m}\) es 0,253 y la SNR en \(0{,}76\ \mu\mathrm{m}\) es 738. La revisita efectiva máxima en las trece latitudes comprobadas es \(6{,}642\) días a \(41^\circ\mathrm{N}\), frente a \(5{,}535\) días geométricos.
+Los dos telescopios aportan, por tanto, 3500 píxeles por línea combinada. La distancia focal es \(184{,}5\ \mathrm{mm}\), la relación focal es \(f/4{,}10\), la MTF en \(2{,}01\ \mu\mathrm{m}\) es 0,252 y la SNR en \(0{,}76\ \mu\mathrm{m}\) es 690. En esta última banda cada línea se divide en 11 lecturas para evitar la saturación. La revisita efectiva máxima en las trece latitudes comprobadas es \(6{,}00\) días, frente a \(5{,}00\) días geométricos. Coincide con el ciclo de cinco días de la traza repetida y se mantiene en los dos extremos de la banda de altura. Con \(W=270\ \mathrm{km}\) se cumple a 820 km, pero no a 820,5 km, por lo que se adoptan 280 km.
 
 En el anexo \ref{sec:annexdata}, se podrán encontrar las masas totales de las soluciones viables que aporta cada combinación de configuración, telescopio y detector, siendo la presentada en este capítulo el mínimo de masa absoluto a poner en órbita.
 
@@ -226,7 +226,7 @@ En el anexo \ref{sec:annexdata}, se podrán encontrar las masas totales de las s
 
 La gestión de los residuos orbitales constituye actualmente un factor relevante, dada la creciente preocupación por la sostenibilidad del entorno espacial. Con el objetivo de mitigar el impacto negativo de la basura espacial, resulta interesante evaluar la necesidad de implementar maniobras activas para garantizar la reentrada de los satélites una vez finalizada su misión. Para esta misión, se adopta como criterio que el tiempo transcurrido desde el fin de operaciones hasta la reentrada atmosférica sea inferior a \textbf{365 días}, valor coherente con las recomendaciones recientes de mitigación para artefactos en LEO \cite{nasa_deorbit_systems_2025}.
 
-La siguiente figura se obtiene con el mismo modelo exponencial de resistencia aerodinámica usado para el mantenimiento orbital, aplicado desde la órbita final de 690 km. Se emplean el área frontal efectiva del dimensionado geométrico y \(C_d=2{,}5\). Se comparan dos casos: decaimiento natural sin maniobra y decaimiento con un impulso retrógrado al final de la misión.\footnote{Sin incluir variabilidad solar extrema, actitud no nominal ni cambios de área proyectada durante el giro descontrolado (\textit{tumbling}).}
+La siguiente figura se obtiene con el mismo modelo exponencial de resistencia aerodinámica usado para el mantenimiento orbital, aplicado desde la órbita final de 820 km. Se emplean el área frontal efectiva del dimensionado geométrico y \(C_d=2{,}5\). Se comparan dos casos: decaimiento natural sin maniobra y decaimiento con un impulso retrógrado al final de la misión.\footnote{Sin incluir variabilidad solar extrema, actitud no nominal ni cambios de área proyectada durante el giro descontrolado (\textit{tumbling}).}
 
 El cálculo de la maniobra activa se plantea como una transferencia tangencial en el apogeo de la órbita final. Para un perigeo candidato \(r_p\), el semieje mayor de la elipse de deorbitado es:
 \begin{equation}
@@ -247,28 +247,28 @@ Después se integra de nuevo la ecuación de decaimiento aerodinámico, ecuació
     \caption{Tiempo de deorbitación, en días, tras fin de misión. \\Fuente: Elaboración propia.}
 \end{figure}
 
-La simulación obtiene un tiempo de decaimiento natural de \textbf{3869 días}, superior al objetivo de \textbf{365 días}. La maniobra reduce el perigeo a \textbf{391,434 km}, con \(\Delta V_{\mathrm{deorbit}}=84{,}067\ \mathrm{m/s}\) y una reserva de \textbf{0,1461 kg} por satélite, incluido el margen del 10\%. Sumada al mantenimiento, la masa total de propulsante es \textbf{0,1964 kg}; la masa final es \textbf{3,538 kg} por satélite y \textbf{7,076 kg} para la constelación.
+La simulación obtiene un tiempo de decaimiento natural de \textbf{21\,053 días} (unos 58 años), superior al objetivo de \textbf{365 días}. La maniobra reduce el perigeo a \textbf{250,538 km}, con \(\Delta V_{\mathrm{deorbit}}=154{,}886\ \mathrm{m/s}\) y una reserva de \textbf{0,4544 kg} por satélite, incluido el margen del 10\%. El faseo descrito en el capítulo~\ref{ch:lanzador} añade \(10{,}320\ \mathrm{m/s}\) y \(0{,}0293\ \mathrm{kg}\); solo lo realiza un satélite, pero se reserva en ambos para mantener un diseño único. Sumado el mantenimiento, el \(\Delta V\) total es \textbf{171,409 m/s} y la masa de propulsante, \textbf{0,501 kg}. La masa final es \textbf{6,051 kg} por satélite y \textbf{12,101 kg} para la constelación.
 
 
 \section{Verificación de las condiciones orbitales}
 
 \subsection{Condición de órbita \textit{frozen}}
 
-Para la altura nominal de 690 km, la ecuación~\eqref{eq:SSO_cond} proporciona \(i_{\mathrm{SSO}}=98{,}1473^\circ\). Aplicando la ecuación~\eqref{eq:frozen_cond}, con \(a=7068{,}137\ \mathrm{km}\) y \(\omega=90^\circ\), resulta:
+Para la altura nominal de 820 km, la ecuación~\eqref{eq:SSO_cond} proporciona \(i_{\mathrm{SSO}}=98{,}6879^\circ\). Aplicando la ecuación~\eqref{eq:frozen_cond}, con \(a=7198{,}137\ \mathrm{km}\) y \(\omega=90^\circ\), resulta:
 \begin{equation}
 e_{\mathrm{frozen}} =
 \frac{2{,}5327\times10^{-6}}{2\cdot1{,}082629989\times10^{-3}}
-\cdot\frac{6378{,}137}{7068{,}137}\cdot\sin(98{,}1473^\circ)
-\approx1{,}04486\times10^{-3}.
+\cdot\frac{6378{,}137}{7198{,}137}\cdot\sin(98{,}6879^\circ)
+\approx1{,}02456\times10^{-3}.
 \label{eq:efrozen_selected}
 \end{equation}
-La diferencia de altura entre apogeo y perigeo es \(2ae\). Para evaluar la adquisición se calcula la variación de altura sobre la región observada. El modelo de mantenimiento utiliza una banda de \(\pm2\%\) alrededor de la altura del semieje mayor, \(a-R_\oplus\):
+La diferencia de altura entre apogeo y perigeo es \(2ae\). Para evaluar la adquisición se calcula la variación de altura sobre la región observada. El modelo de mantenimiento utiliza una banda de \(\pm0{,}5\ \mathrm{km}\) alrededor de la altura del semieje mayor, \(a-R_\oplus\):
 
 \begin{equation}
 \begin{aligned}
-h_{\min} &= 0{,}98h_{\mathrm{nom}}=676{,}2\ \mathrm{km},\\
-h_{\max} &= 1{,}02h_{\mathrm{nom}}=703{,}8\ \mathrm{km},\\
-\Delta h_{\mathrm{mant,full}} &= h_{\max}-h_{\min}=27{,}6\ \mathrm{km}.
+h_{\min} &= h_{\mathrm{nom}}-0{,}5=819{,}5\ \mathrm{km},\\
+h_{\max} &= h_{\mathrm{nom}}+0{,}5=820{,}5\ \mathrm{km},\\
+\Delta h_{\mathrm{mant,full}} &= h_{\max}-h_{\min}=1{,}0\ \mathrm{km}.
 \end{aligned}
 \label{eq:deadband_selected}
 \end{equation}
@@ -290,7 +290,7 @@ La variación dentro de cada arco \(j\), ascendente o descendente, se define com
 \end{equation}
 La envolvente conjunta se calcula tomando el máximo y el mínimo sobre ambos arcos en un mismo instante. Sus extremos pueden corresponder a distintos sentidos de paso.
 
-En la órbita \textit{frozen}, la altura sobre la región queda entre 690,651 y 696,519 km. Con la óptica fija y observación al nadir, el GSD aumenta aproximadamente en proporción a la altura: a 696,519 km, los 80 m nominales pasan a unos 80,76 m. Esto supone una pérdida de resolución espacial inferior al 1\% respecto al valor nominal.
+En la órbita \textit{frozen}, la altura sobre la región queda entre 820,651 y 826,519 km. Con la óptica fija y observación al nadir, el GSD aumenta aproximadamente en proporción a la altura: a 826,519 km, los 80 m nominales pasan a unos 80,64 m. Esto supone una pérdida de resolución espacial inferior al 1\% respecto al valor nominal.
 
 \begin{figure}[H]
     \centering
@@ -329,17 +329,17 @@ La órbita \textit{frozen} se inicializa en el centro del círculo, con \(e(0)=e
 \label{tab:eccentricity_evolution}
 \begin{tabularx}{\linewidth}{@{}l *{4}{>{\centering\arraybackslash}X}@{}}
 \toprule
-Caso & $e_{\max}$ & \makecell{Variación por\\arco [km]} & \makecell{Envolvente\\conjunta [km]} & \makecell{$\max|h-690|$\\{[km]}} \\
+Caso & $e_{\max}$ & \makecell{Variación por\\arco [km]} & \makecell{Envolvente\\conjunta [km]} & \makecell{$\max|h-820|$\\{[km]}} \\
 \midrule
-\textit{Frozen} & $1{,}04486\times10^{-3}$ & 5,868 & 5,868 & 6,519 \\
-Circular & $2{,}08971\times10^{-3}$ & 8,980 & 17,602 & 13,904 \\
+\textit{Frozen} & $1{,}02456\times10^{-3}$ & 5,868 & 5,868 & 6,519 \\
+Circular & $2{,}04911\times10^{-3}$ & 8,983 & 17,576 & 13,894 \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-La órbita \textit{frozen} mantiene constante la excentricidad media en este modelo de primer orden. En la órbita inicialmente circular, la excentricidad oscila entre cero y aproximadamente el doble de la excentricidad \textit{frozen}. La mayor variación dentro de un arco es de 8,980 km, mientras que los 17,602 km corresponden a la envolvente conjunta de ambos sentidos de paso.
+La órbita \textit{frozen} mantiene constante la excentricidad media en este modelo de primer orden. En la órbita inicialmente circular, la excentricidad oscila entre cero y aproximadamente el doble de la excentricidad \textit{frozen}. La mayor variación dentro de un arco es de 8,983 km, mientras que los 17,576 km corresponden a la envolvente conjunta de ambos sentidos de paso.
 
-Se adopta la órbita \textit{frozen} por la mayor estabilidad de la geometría de observación. La comparación utiliza el modelo de primer orden $J_2$--$J_3$ con el semieje mayor fijo. El mantenimiento por resistencia aerodinámica se calcula mediante la banda de \(\pm2\%\) de \(a-R_\oplus\).
+Se adopta la órbita \textit{frozen} por la mayor estabilidad de la geometría de observación. La comparación utiliza el modelo de primer orden $J_2$--$J_3$ con el semieje mayor fijo. El mantenimiento por resistencia aerodinámica se calcula mediante la banda de \(\pm0{,}5\ \mathrm{km}\) de \(a-R_\oplus\).
 
 \subsection{Condición de traza repetida (RGT)}
 
@@ -352,22 +352,22 @@ F(h)=\omega_{\mathrm{nodal}}(h)
 \frac{k_{\mathrm{orb2rep}}}{k_{\mathrm{day2rep}}}.
 \label{eq:rgt_residual}
 \end{equation}
-Se aplica una bisección entre 200 y 1000 km hasta alcanzar \(\lvert F(h)\rvert<10^{-10}\) o 100 iteraciones. La raíz más próxima a la altura nominal de 690 km corresponde a:
+Se aplica una bisección entre 200 y 1000 km hasta alcanzar \(\lvert F(h)\rvert<10^{-10}\) o 100 iteraciones. La raíz más próxima a la altura nominal de 820 km corresponde a:
 \begin{equation}
-h_{\mathrm{RGT}}=689{,}83078\ \mathrm{km},\qquad
-\frac{k_{\mathrm{orb2rep}}}{k_{\mathrm{day2rep}}}=\frac{394}{27}.
+h_{\mathrm{RGT}}=819{,}78760\ \mathrm{km},\qquad
+\frac{k_{\mathrm{orb2rep}}}{k_{\mathrm{day2rep}}}=\frac{71}{5}.
 \label{eq:h_rgt}
 \end{equation}
-En esa raíz se obtiene \(i_{\mathrm{SSO}}=98{,}14658^\circ\) y \(T_{\mathrm{nodal}}=5920{,}813\ \mathrm{s}\). La diferencia con la altura nominal es de aproximadamente \textbf{169 m}. El cierre corresponde a 394 revoluciones nodales y 27 ciclos de rotación terrestre relativos al nodo, aproximadamente 27 días solares en esta órbita SSO. No equivale a 27 rotaciones siderales, puesto que la condición incluye \(\dot\Omega\).
+En esa raíz se obtiene \(i_{\mathrm{SSO}}=98{,}68702^\circ\) y \(T_{\mathrm{nodal}}=6084{,}508\ \mathrm{s}\). La diferencia con la altura nominal es de aproximadamente \textbf{212 m}, dentro de la banda de mantenimiento. El cierre corresponde a 71 revoluciones nodales y 5 ciclos de rotación terrestre relativos al nodo, equivalentes a 5 días solares en esta órbita SSO. No equivale a 5 rotaciones siderales, puesto que la condición incluye \(\dot\Omega\).
 
-Dada la proximidad de esta solución a la altura nominal, se asume una órbita de traza repetida (RGT) de 394 revoluciones en aproximadamente 27 días para el diseño preliminar, cuyo cierre requiere ajustar la altura a \(h_{\mathrm{RGT}}\).
+Dada la proximidad de esta solución a la altura nominal, se asume una órbita de traza repetida (RGT) de 71 revoluciones en 5 días para el diseño preliminar. Esta repetición explica que la revisita geométrica sea de 5 días y que la cobertura exija mantener la altura a \(\pm0{,}5\ \mathrm{km}\): al alejarse de ella la traza deja de cerrarse y la revisita acaba superando el requisito.
 
 \section{Sensibilidad de la solución al GSD}
 \label{sec:gsd}
 
-Para evaluar la sensibilidad de la solución al requisito de GSD, se repite el dimensionado óptico a 690 km variando el GSD requerido, representando el diámetro de pupila y la masa total resultantes frente al GSD.
+Para evaluar la sensibilidad de la solución al requisito de GSD, se repite el dimensionado óptico a 820 km variando el GSD requerido, representando el diámetro de pupila y la masa total resultantes frente al GSD.
 
-Al exigir un GSD más fino, el diámetro de pupila crece con rapidez y la masa total lo sigue, ya que la masa seca del instrumento escala con el cubo del diámetro. Relajar el requisito de GSD, por el contrario, reduce sensiblemente la masa de la constelación. Se mantiene fija la arquitectura de 2 satélites y 2 telescopios refractivos por satélite con detectores H2RG.
+Al exigir un GSD más fino, el diámetro de pupila crece con rapidez y la masa total lo sigue, ya que la masa seca del instrumento escala con el cubo del diámetro. Relajar el requisito de GSD, por el contrario, reduce sensiblemente la masa de la constelación. Se mantiene fija la arquitectura de 2 satélites y 2 telescopios refractivos por satélite con detectores H2RG. Con un GSD de 30 o 40 m harían falta más de tres detectores en línea, por lo que esos dos puntos se muestran solo como tendencia.
 
 \begin{figure}[H]
     \centering

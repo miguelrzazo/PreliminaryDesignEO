@@ -8,10 +8,10 @@ Requirement SNR: ≥ 400
 
 Estadísticas de valores válidos (SNR ≥ 400):
 Valores válidos: 14661 de 14661 (100.0%)
-SNR mínimo: 436.44
-SNR máximo: 8930.15
-SNR promedio: 3934.34
-SNR mediana: 3759.92
+SNR mínimo: 412.86
+SNR máximo: 8294.89
+SNR promedio: 3655.19
+SNR mediana: 3493.28
 
 Parámetros del análisis:
 Rango alturas: 200 - 1000 km

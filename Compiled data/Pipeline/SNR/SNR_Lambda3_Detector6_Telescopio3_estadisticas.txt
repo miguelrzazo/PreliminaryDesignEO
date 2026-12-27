@@ -7,18 +7,18 @@ GSD: 80 m
 Requirement SNR: ≥ 400
 
 Estadísticas de valores válidos (SNR ≥ 400):
-Valores válidos: 14291 de 14661 (97.5%)
-SNR mínimo: 400.65
-SNR máximo: 6901.25
-SNR promedio: 2359.41
-SNR mediana: 2099.29
+Valores válidos: 14079 de 14661 (96.0%)
+SNR mínimo: 400.43
+SNR máximo: 5851.99
+SNR promedio: 2026.13
+SNR mediana: 1800.35
 
 Parámetros del análisis:
 Rango alturas: 200 - 1000 km
 Rango diámetros: 20 - 200 mm
 Obscuración central: 0.2
 Transmitancia: 0.70
-Eficiencia cuántica: 0.60
+Eficiencia cuántica: 0.50
 Tamaño pixel: 30.0 μm
 Radiancia referencia: 100 W/(m²·sr·μm)
 Ancho de banda: 20.0 nm

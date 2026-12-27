@@ -8,7 +8,7 @@ results.altitudes_km = config.altitudes_km;
 results.lifetime_days = computeLifetimeApproximation(config.altitudes_km, ...
     config.anchorAltitudes_km,config.anchorLifetimes_days);
 if ~config.writeOutputs, return; end
-figure('Position',[100 100 800 480]);
+figure('Position',[100 100 800 480], 'Theme', 'light');
 plot(results.altitudes_km,results.lifetime_days,'-','LineWidth',2);
 set(gca,'YScale','log'); xlabel('Altura orbital (km)');
 ylabel('Dias de vida media en orbita'); grid on;

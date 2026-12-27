@@ -26,7 +26,7 @@ Se comenzará por definir el GSD, ya que es un parámetro que implícitamente vi
 Se parte de una imagen de satélite del cinturón industrial de Houston como referencia para la selección del GSD. Con el software \textit{open source} GIMP se pixela esta imagen para apoyar visualmente la elección del GSD. Dicha foto tiene 1673 píxeles de ancho, y mediante el software Google Earth, proporciona el dato del ancho de la imagen en la realidad, correspondiente a 14251 m. Por tanto, el GSD de esta captura será: 
 
 \begin{equation}
-\frac{14251\ m}{1673\ pix} \approx 8.518
+\frac{14251\ m}{1673\ pix} \approx 8{,}518\ m/pix
 \end{equation}
 
 
@@ -202,9 +202,9 @@ La implementación práctica implicaría fabricar filtros de interferencia multi
 Como se ha expuesto en el capítulo~\ref{ch:semejantes}, las misiones ópticas de observación terrestre con requerimientos comparables adoptan, de manera unánime, \textbf{órbitas heliosíncronas}. Esta elección responde a la necesidad de garantizar condiciones de iluminación solar consistentes, ya que el instrumento óptico pasivo empleado depende de la radiación solar reflejada por la superficie terrestre.
 
 
-Una limitación inherente a estos sistemas es su incapacidad para operar eficazmente en condiciones de penumbra. Por tanto, es necesario que la trayectoria orbital proporcione una iluminación solar directa y estable en cada pasada del satélite. La órbita heliosíncrona cumple precisamente este requisito, ya que su precesión mantiene el ángulo entre el plano orbital y el Sol constante a lo largo del año, asegurando que cada observación sobre una misma región se realice a una hora solar local fija. Esta estabilidad favorece la coherencia radiométrica de las imágenes y mejora la comparabilidad temporal de los datos adquiridos. Por ello se calcularán soluciones de órbita \textbf{heliosíncrona entre los 350 km y los 1400 km de altitud}, con una discretización de 10 km de paso \cite{nasa_sso_slots_2011}.
+Una limitación inherente a estos sistemas es su incapacidad para operar eficazmente en condiciones de penumbra. Por tanto, es necesario que la trayectoria orbital proporcione una iluminación solar directa y estable en cada pasada del satélite. La órbita heliosíncrona cumple precisamente este requisito, ya que su precesión mantiene el ángulo entre el plano orbital y el Sol constante a lo largo del año, asegurando que cada observación sobre una misma región se realice a una hora solar local fija. Esta estabilidad favorece la coherencia radiométrica de las imágenes y mejora la comparabilidad temporal de los datos adquiridos. Por ello se calcularán soluciones de órbita \textbf{heliosíncrona entre los 200 km y los 1000 km de altitud}, con una discretización de 10 km de paso \cite{nasa_sso_slots_2011}.
 
-Para la presente misión se ha seleccionado una \textbf{hora de paso ascendente local (LTAN) de 06:00}, lo que proporciona una configuración \textit{Dawn-Dusk}. En este tipo de órbita, el satélite cruza el ecuador terrestre cerca de la línea crepuscular, donde la transición entre el día y la noche es continua. Esta disposición asegura que el satélite permanezca próximo al límite entre la zona iluminada y la zona en sombra de la Tierra, evitando así la entrada en el cono de sombra terrestre y garantizando la exposición solar durante toda la órbita. Como resultado, se obtienen condiciones de iluminación homogéneas tanto en las pasadas ascendentes como en las descendentes, maximizando las pasadas útiles \cite{Boain2004}.
+Para la presente misión se ha seleccionado una \textbf{hora de paso ascendente local (LTAN) de 13:30}. Con ella, las pasadas ascendentes sobre EE.\,UU. son diurnas y las descendentes, nocturnas. Como el instrumento mide radiación solar reflejada, solo las pasadas ascendentes proporcionan imágenes útiles y son las únicas que se contabilizan en la cobertura. Una órbita \textit{Dawn-Dusk} (LTAN 06:00) duplicaría las pasadas geométricas, pero observaría la región con el Sol muy bajo o bajo el horizonte durante la mayor parte del año, por lo que se descarta \cite{Boain2004}.
 
 \section{Cálculo de la MTF}
 
@@ -231,7 +231,7 @@ MTF Margen & 10\% \\
 
 Dado que el proyecto se encuentra en una etapa temprana de diseño, se establece un margen del \textbf{10\%} en el cálculo con el fin de cubrir posibles desviaciones asociadas a incertidumbres en los parámetros de entrada, tolerancias de fabricación, o variaciones operacionales. Este margen permite mantener una estimación conservadora sin comprometer la viabilidad preliminar del sistema.
 
-Mediante un análisis dimensional, puede demostrarse que la función de transferencia de modulación (MTF, por sus siglas en inglés) es inversamente proporcional a la longitud de onda $\lambda$. Al aumentar $\lambda$, disminuye la frecuencia de corte $f_{co}$ y, en consecuencia, la capacidad del sistema para transmitir detalles de alta frecuencia espacial se ve reducida.
+Mediante un análisis dimensional, puede demostrarse que la frecuencia de corte $f_{co}$ es inversamente proporcional a la longitud de onda $\lambda$. Al aumentar $\lambda$, disminuye $f_{co}$ y, en consecuencia, la capacidad del sistema para transmitir detalles de alta frecuencia espacial se ve reducida.
 
 Por lo tanto, la banda más restrictiva corresponde a la mayor longitud de onda considerada. En el presente caso, para $\lambda = 2{,}01\,\mu\text{m}$, se obtiene la frecuencia de corte más baja y, por ende, la MTF más limitada, con lo que solo se presentan los datos de dicha banda. El resto de los datos se pueden encontrar en el anexo A. Así, junto con los valores de MTF de los detectores en la tabla \ref{tab:detectores_comparacion} y los valores de MTF de alineamiento de los telescopios de la tabla \ref{tab:tabla_telescopios}, se obtienen los siguientes resultados:
 
@@ -308,7 +308,7 @@ Estos gráficos permiten extraer las siguientes consideraciones:
 
 El cálculo de la relación señal-ruido (SNR) se ha realizado empleando las ecuaciones de la sección~\ref{sec:snr}. Para cada combinación de diámetro de pupila y altura orbital, y considerando los diferentes detectores y tipos de telescopio, se han generado mapas de calor que representan los valores de SNR obtenidos.
 
-En este análisis se han utilizado los parámetros expuestos de detectores (tablas \ref{tab:detectores_comparacion_2}) y de telescopios(tabla \ref{tab:tabla_telescopios}), así como los parámetros iniciales especificados en la tabla \ref{tab:parametros_ruidos}, que incluyen tanto las características instrumentales como los valores de ruido en condiciones de peor caso. Este enfoque permite identificar, para cada configuración, las regiones del espacio de diseño que cumplen con los requisitos mínimos de SNR establecidos para la misión.
+En este análisis se han utilizado los parámetros expuestos de detectores (tablas \ref{tab:detectores_comparacion_2}) y de telescopios (tabla \ref{tab:tabla_telescopios}), así como los parámetros iniciales especificados en la tabla \ref{tab:parametros_ruidos}, que incluyen tanto las características instrumentales como los valores de ruido en condiciones de peor caso. Este enfoque permite identificar, para cada configuración, las regiones del espacio de diseño que cumplen con los requisitos mínimos de SNR establecidos para la misión.
 
 
 \begin{table}[H]
@@ -465,7 +465,7 @@ Para evaluar la cobertura de EE.\,UU. continental, se discretiza el intervalo de
 \Phi=\{25^\circ,27^\circ,\ldots,49^\circ\}\mathrm{N}.
 \label{eq:lat_crit}
 \end{equation}
-La revisita depende de la separación entre las trazas y del ancho que cubre el instrumento en cada paralelo, por lo que se conserva el mayor tiempo obtenido en estas latitudes. En cada una se calcula, mediante trigonometría esférica sobre un elipsoide terrestre, el semiancho angular en longitud que cubre el \textit{swath} del sensor en cada paso del satélite. La traza subsatelital se propaga después con movimiento kepleriano circular corregido por la deriva secular del nodo debida al J2 y por la rotación terrestre. El modelo obtiene los instantes sucesivos en que la traza observa esa latitud dentro del campo de visión del instrumento. La métrica resultante es el intervalo máximo entre observaciones consecutivas sobre la franja de referencia dentro de la ventana simulada.
+La revisita depende de la separación entre las trazas y del ancho que cubre el instrumento en cada paralelo, por lo que se conserva el mayor tiempo obtenido en estas latitudes. En cada una se calcula, mediante trigonometría esférica sobre un elipsoide terrestre, el semiancho angular en longitud que cubre el \textit{swath} del sensor en cada paso del satélite. La traza subsatelital se propaga después con movimiento kepleriano circular corregido por la deriva secular del nodo debida al J2 y por la rotación terrestre. El modelo obtiene los instantes sucesivos en que la traza observa esa latitud dentro del campo de visión del instrumento. La métrica resultante es el intervalo máximo entre observaciones consecutivas sobre la franja de referencia dentro de la ventana simulada. Solo se consideran las pasadas ascendentes, que son las diurnas, y la ventana se amplía hasta 14 días para disponer de al menos dos observaciones de cada punto.
 
 El sensor observa exclusivamente al \textbf{nadir}, con barrido \textit{pushbroom} centrado en la traza subsatelital: no existe apuntamiento transversal ni maniobra de \textit{roll}. Por tanto, el ángulo central de observación fuera de nadir es nulo; el parámetro \(\psi\) usado más abajo no representa apuntamiento, sino el semiángulo geométrico desde el nadir hasta el borde del \textit{swath}. En consecuencia, el \textit{swath} queda determinado únicamente por la altura orbital y el campo de visión (FoV) del telescopio, o bien por el número de detectores dispuestos en línea, lo que primero se alcance:
 
@@ -542,7 +542,7 @@ Se consideran dos limitaciones al \textit{swath}:
 
 Además, solo se considerará el territorio EE. UU. continental, representado mediante las latitudes de la ecuación~\eqref{eq:lat_crit}. Ya que el interés del cliente reside en la elaboración del mapa de las principales ciudades, se pueden excluir, por simplicidad de cálculo, otros territorios del país como Hawaii, Puerto Rico y otros territorios de ultramar.
 
-Las figuras siguientes muestran el barrido de cobertura para las configuraciones evaluadas. En cada mapa, el eje horizontal representa el \textit{swath} nominal $W$, el eje vertical la altura orbital $h$ y el color el tiempo de revisita efectivo $T_{\mathrm{rev,eff}}$, incluyendo la penalización media por nubosidad. El cálculo emplea $W_{\mathrm{ef}}=0{,}95W$. Las celdas coloreadas cumplen el requisito de revisita de siete días y los límites del instrumento. Las blancas superan ese tiempo o requieren un ancho de barrido mayor que el permitido por el campo de visión o por los detectores disponibles. La línea roja marca el límite de FoV y las líneas negras los límites correspondientes a uno, dos y tres detectores dispuestos en línea. Cada gráfica compara cuatro arquitecturas ópticas para un detector y una configuración de satélites determinados.
+Las figuras siguientes muestran el barrido de cobertura para las configuraciones evaluadas. En cada mapa, el eje horizontal representa el \textit{swath} nominal $W$, el eje vertical la altura orbital $h$ y el color el tiempo de revisita efectivo $T_{\mathrm{rev,eff}}$, incluyendo la penalización media por nubosidad. El cálculo emplea $W_{\mathrm{ef}}=0{,}95W$. Los mapas completamente blancos corresponden a combinaciones sin ninguna solución. Las celdas coloreadas cumplen el requisito de revisita de siete días y los límites del instrumento. Las blancas superan ese tiempo o requieren un ancho de barrido mayor que el permitido por el campo de visión o por los detectores disponibles. La línea roja marca el límite de FoV y las líneas negras los límites correspondientes a uno, dos y tres detectores dispuestos en línea. Cada gráfica compara cuatro arquitecturas ópticas para un detector y una configuración de satélites determinados.
 
 %% Gráficas 2 SAT 2TEL
 \begin{landscape}
@@ -654,16 +654,16 @@ De ello, se pueden extraer las siguientes consideraciones:
 \begin{itemize}
     \item Los casos (i), (ii) y (iii) no generaron en la simulación en ningún caso tiempos menores a 7 días, por lo que son descartados. En consecuencia, será necesaria una constelación de satélites para satisfacer la condición de tiempo de revisita.
     
-    \item Ambos casos (iv) y (v) sí ofrecen soluciones posibles al problema. Debido al coste adicional que supone desarrollar, fabricar y validar un satélite adicional, se priorizará la solución con el menor número de satélites posibles.
-    \item Los telescopios Korsch y Cassegrain, debido a su limitado ángulo de visión, deben ser descartados, pues no ofrecen soluciones viables.
+    \item Solo la configuración (iv) ofrece soluciones, y únicamente en 820, 930 y 960 km. La revisita depende mucho de la altura, porque esta determina cómo se reparten las trazas sucesivas sobre la región. La configuración (v) no cumple el requisito.
+    \item Los telescopios Korsch, Cassegrain y TMA, debido a su limitado ángulo de visión, deben ser descartados, pues no ofrecen soluciones viables.
 \end{itemize}
 
-En la siguiente sección, por los motivos expuestos, solo se evalúa la configuración (iv), comparando los telescopios refractivos y TMA, para los distintos detectores. Los resultados de masa total para la configuración (v) pueden consultarse en el Anexo~\ref{sec:annexdata}, los cuales muestran igualmente mayor masa total frente a la config.\ (iv).
+En la siguiente sección, por los motivos expuestos, solo se evalúa la configuración (iv) con telescopio refractivo, para los distintos detectores.
 
 
 \section{Posibles soluciones. Cruce de los datos}
 
-Para identificar las soluciones viables que satisfacen los requisitos del cliente, se ha desarrollado un \textit{script} adicional que integra los resultados de MTF, SNR y cobertura, filtrando las combinaciones que satisfacen simultáneamente los requisitos. Tras comprobar las trece latitudes quedan 20 soluciones del conjunto discreto explorado. En el capitulo siguiente se desarrolla el cálculo de la masa total del sistema y se selecciona la altura orbital definitiva, que será la mínima dentro de la frontera h-D\textsubscript{min} de soluciones viables.
+Para identificar las soluciones viables que satisfacen los requisitos del cliente, se ha desarrollado un \textit{script} adicional que integra los resultados de MTF, SNR y cobertura, filtrando las combinaciones que satisfacen simultáneamente los requisitos. La cobertura se comprueba en trece latitudes, entre \(25^\circ\) y \(49^\circ\mathrm{N}\), y en tres alturas: la nominal y los dos extremos de la banda de mantenimiento definida en el apartado~\ref{sec:deltav}. Tras esta comprobación quedan 3 soluciones del conjunto discreto explorado. En el capítulo siguiente se desarrolla el cálculo de la masa total del sistema y se selecciona la altura orbital definitiva, que será la mínima dentro de la frontera h-D\textsubscript{min} de soluciones viables.
 
 \begin{figure}[H]
     \centering
@@ -672,7 +672,7 @@ Para identificar las soluciones viables que satisfacen los requisitos del client
     \label{fig:hvsdmin_viable}
 \end{figure}
 
-A la vista de este gráfico, se puede concluir que el \textbf{telescopio refractivo} ofrece el mejor rendimiento para todas las alturas viables. El telescopio TMA necesita diámetros mayores por su limitación de MTF, y los telescopios Korsch y Cassegrain quedan fuera por FoV en esta configuración. Si se comparan los detectores con telescopio refractivo:
+Las tres soluciones utilizan el \textbf{telescopio refractivo}, el único cuyo FoV permite el ancho de barrido necesario. El detector 3 no ofrece soluciones: con tres unidades de 1000 píxeles alcanza 240 km, un ancho insuficiente. Si se comparan los detectores con telescopio refractivo:
 
 \begin{figure}[H]
     \centering
@@ -681,6 +681,6 @@ A la vista de este gráfico, se puede concluir que el \textbf{telescopio refract
     \label{fig:hvsdmin_refractivo_viable}
 \end{figure}
 
-El \textbf{detector 2: Teledyne H2RG} ofrece el menor diámetro de pupila en todo el rango de alturas viables, por lo que se selecciona como detector de la carga de pago. La altura de operación definitiva se fija en el capítulo siguiente, al incorporar el combustible de mantenimiento y buscar el mínimo de masa total.
+El \textbf{detector 2: Teledyne H2RG} ofrece el menor diámetro de pupila a 820 km, 45 mm frente a los 61 mm del detector 1, por lo que se selecciona como detector de la carga de pago. La altura de operación definitiva se fija en el capítulo siguiente, al incorporar el combustible de mantenimiento y buscar el mínimo de masa total.
 
 Con ello queda fijada la configuración del instrumento: \textbf{telescopio refractivo}, detector \textbf{Teledyne H2RG}, \textbf{2 telescopios} y \textbf{2 detectores por satélite}, y una constelación de \textbf{2 satélites}, junto con la frontera h-D\textsubscript{min} de soluciones viables que resulta de imponer simultáneamente los requisitos de MTF, SNR y revisita. La altitud orbital definitiva, el mínimo dentro de dicha frontera, se selecciona en el capítulo de análisis de misión una vez incorporada la masa de combustible de mantenimiento y minimizada la masa total del sistema.

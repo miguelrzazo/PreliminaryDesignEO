@@ -20,13 +20,14 @@ earthGravitationalParameter_m3_s2 = 3.986004418e14;
 earthJ2 = 1.082629989052e-3;
 sunSynchronousNodalRate_rad_s = 360/(365.2421897*24*3600) * (pi/180);
 targetLatitude_deg = 25;
-solverDayLimits_days = [1, revisitRequirement_days];
+% The solver needs two observations per point, so it must look past one revisit.
+solverDayLimits_days = [1, 2*revisitRequirement_days];
 % Named adapter arguments preserve the historical external-solver setup.
 useFovConstraint = 1;
 useElevationConstraint = 0;
 orbitalPlaneCount = 1;
 relativePlaneSpacing = 0;
-includeDescendingPasses = 1;
+includeDescendingPasses = 0; % Descending passes cross the region at night.
 useOneSidedViewing = 0;
 
 % Orbital quantities depend only on altitude, not on the selected swath.

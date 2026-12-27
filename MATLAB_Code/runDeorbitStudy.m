@@ -12,7 +12,7 @@ deorbitRequirement_days=config.deorbitRequirement_days; dryMass_kg=config.dryMas
 dragArea_m2=1.2*config.dragArea_m2; dragCoefficient=config.dragCoefficient; specificImpulse_s=config.specificImpulse_s;
 earthGravitationalParameter_m3_s2 = 3.986004418e14; earthRadius_m = 6378e3; standardGravity_m_s2 = 9.80665;
 nominalAltitude_m = nominalAltitude_km * 1e3;
-resetAltitude_m = 1.02*nominalAltitude_m;
+resetAltitude_m = (1 + maintenanceDrop_percent/100)*nominalAltitude_m;
 postMissionHorizon_s = 100*365.25*86400;
 maintenanceThreshold_m = nominalAltitude_km * (1 - maintenanceDrop_percent / 100) * 1e3;
 missionDuration_s = missionDuration_years * 365.25 * 24 * 3600;
@@ -24,7 +24,7 @@ addpath(fullfile(fileparts(mfilename('fullpath')),'lib'));
 if isfield(config,'maintenanceFuel_kg')
     maintenanceFuel_kg = config.maintenanceFuel_kg;
 else
-    mass = computeTotalMass(nominalAltitude_km,dryMass_kg,config.dragArea_m2,0.98,1.02);
+    mass = computeTotalMass(nominalAltitude_km,dryMass_kg,config.dragArea_m2,1-maintenanceDrop_percent/100,1+maintenanceDrop_percent/100);
     maintenanceFuel_kg = mass.fuelMass_kg;
 end
 initialMass_kg = dryMass_kg + maintenanceFuel_kg;
@@ -86,6 +86,7 @@ finalCircularSpeed_m_s = sqrt(earthGravitationalParameter_m3_s2 / deorbitApogeeR
 deorbitTransferAxis_m = 0.5 * (deorbitApogeeRadius_m + deorbitPerigeeRadius_m);
 transferApogeeSpeed_m_s = sqrt(earthGravitationalParameter_m3_s2 * (2/deorbitApogeeRadius_m - 1/deorbitTransferAxis_m));
 deorbitDeltaV_m_s = finalCircularSpeed_m_s - transferApogeeSpeed_m_s;
+phasingFuel_kg = dryMass_kg * (exp(config.phasingDeltaV_m_s / (specificImpulse_s * standardGravity_m_s2)) - 1) * 1.1;
 deorbitFuel_kg = dryMass_kg * (exp(deorbitDeltaV_m_s / (specificImpulse_s * standardGravity_m_s2)) - 1) * 1.1;
 fprintf('Maniobra de Deorbitacion:\n');
 fprintf('  - Perigeo objetivo: %.1f km\n', deorbitPerigee_m / 1e3);
@@ -107,17 +108,18 @@ results.naturalReentryTime_days=naturalReentryTime_days; results.activeReentryTi
 results.impulseCount=impulseCount;
 results.summary = table(nominalAltitude_km,missionAltitudes_m(end)/1000,impulseCount, ...
     naturalReentryTime_days,deorbitPerigee_m/1000,deorbitDeltaV_m_s,maintenanceFuel_kg, ...
-    deorbitFuel_kg,dryMass_kg+maintenanceFuel_kg+deorbitFuel_kg, ...
-    config.satelliteCount*(dryMass_kg+maintenanceFuel_kg+deorbitFuel_kg), ...
+    deorbitFuel_kg,config.phasingDeltaV_m_s,phasingFuel_kg, ...
+    dryMass_kg+maintenanceFuel_kg+deorbitFuel_kg+phasingFuel_kg, ...
+    config.satelliteCount*(dryMass_kg+maintenanceFuel_kg+deorbitFuel_kg+phasingFuel_kg), ...
     'VariableNames',{'NominalAltitude_km','EndAltitude_km','SimulatedMaintenanceManoeuvres', ...
     'NaturalDecay_days','DeorbitPerigee_km','DeorbitDeltaV_ms','MaintenanceFuel_kg', ...
-    'DeorbitFuel_kg','TotalSatelliteMass_kg','TotalConstellationMass_kg'});
+    'DeorbitFuel_kg','PhasingDeltaV_ms','PhasingFuel_kg','TotalSatelliteMass_kg','TotalConstellationMass_kg'});
 assert(activeReentryTime_days <= deorbitRequirement_days+0.1, ...
     'eo:DeorbitRequirement','Deorbit time exceeds the model limit.');
 if ~config.writeOutputs, return; end
 if ~exist(config.outputDirectory,'dir'), mkdir(config.outputDirectory); end
 writetable(results.summary,fullfile(config.outputDirectory,'end_of_life.csv'));
-figure('Name', 'Evolucion de la Altitud con Reentrada');
+figure('Name', 'Evolucion de la Altitud con Reentrada', 'Theme', 'light');
 hold on; grid on;
 plot(time_years, altitudes_km, 'b-', 'LineWidth', 2, ...
      'DisplayName', sprintf('Trayectoria ($M_{seca}$=%dkg, A=%.1fm$^2$)', dryMass_kg, dragArea_m2));
@@ -133,7 +135,7 @@ ylabel('Altitud (km)', 'FontSize', 14, 'Interpreter', 'latex');
 xlim([0, time_years(end) * 1.05]); ylim([0, nominalAltitude_km * 1.05]);
 legend('Location', 'best', 'Interpreter', 'latex', 'FontSize', 12);
 hold off;
-deorbitFigure = figure('Name', 'Decaimiento Post-Mision');
+deorbitFigure = figure('Name', 'Decaimiento Post-Mision', 'Theme', 'light');
 hold on; grid on;
 semilogx(naturalTime_s / (24*3600), (naturalAxes_m - earthRadius_m) / 1000, ...
     'k--', 'LineWidth', 2, 'DisplayName', 'Decaimiento Natural (sin impulso)');

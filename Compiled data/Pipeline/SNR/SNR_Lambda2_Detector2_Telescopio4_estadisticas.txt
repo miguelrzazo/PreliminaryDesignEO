@@ -7,11 +7,11 @@ GSD: 80 m
 Requirement SNR: ≥ 400
 
 Estadísticas de valores válidos (SNR ≥ 400):
-Valores válidos: 14652 de 14661 (99.9%)
-SNR mínimo: 403.03
-SNR máximo: 7733.57
-SNR promedio: 3408.55
-SNR mediana: 3257.00
+Valores válidos: 14639 de 14661 (99.8%)
+SNR mínimo: 401.07
+SNR máximo: 7183.67
+SNR promedio: 3169.42
+SNR mediana: 3027.75
 
 Parámetros del análisis:
 Rango alturas: 200 - 1000 km

@@ -20,7 +20,7 @@ results.sBand_Hz = [sBandLower_Hz sBandUpper_Hz]; results.xBand_Hz = [xBandLower
 results.detectorBand_Hz = [detectorLower_Hz detectorUpper_Hz];
 if ~config.writeOutputs, return; end
 graphicsCleanup = studyGraphicsDefaults();
-figure('Position',[100 100 1200 400]);
+figure('Position',[100 100 1200 400], 'Theme', 'light');
 semilogx([1e9, 1e15], [0, 0], 'HandleVisibility', 'off');
 hold on;
 rectangle('Position', [sBandLower_Hz, sBandPosition, sBandUpper_Hz-sBandLower_Hz, bandHeight], ...

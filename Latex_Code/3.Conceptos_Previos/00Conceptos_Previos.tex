@@ -137,7 +137,7 @@ MTF_{\text{sistema}} =\ & MTF_{\text{difracción}} \times MTF_{\text{aberracione
     \label{fig:snr}
 \end{figure}
 
-La \textit{Signal-to-Noise Ratio} (SNR, o relación señal-ruido) es un indicador clave que indica la calidad radiométrica de un sistema de observación óptica. Representa la relación entre la señal útil (fotones detectados provenientes de la escena) y el ruido total (suma de todas las fuentes de ruido del sistema) en el detector. Un SNR alto significa que la señal es claramente distinguible del ruido, lo que permite obtener imágenes precisas y fiables, mientras queun SNR bajo implica que la señal está enmascarada por el ruido, dificultando la detección de detalles y la calidad de los datos obtenidos\cite{design_workshop_optical_2023}\cite{zorita_snr_2023}.
+La \textit{Signal-to-Noise Ratio} (SNR, o relación señal-ruido) es un indicador clave que indica la calidad radiométrica de un sistema de observación óptica. Representa la relación entre la señal útil (fotones detectados provenientes de la escena) y el ruido total (suma de todas las fuentes de ruido del sistema) en el detector. Un SNR alto significa que la señal es claramente distinguible del ruido, lo que permite obtener imágenes precisas y fiables, mientras que un SNR bajo implica que la señal está enmascarada por el ruido, dificultando la detección de detalles y la calidad de los datos obtenidos\cite{design_workshop_optical_2023}\cite{zorita_snr_2023}.
 
 Matemáticamente se expresa como:
 
@@ -209,12 +209,23 @@ Las principales fuentes de ruido son:
     \item \textbf{Ruido de cuantificación:} Introducido al digitalizar la señal.
 \end{itemize}
 
+\subsubsection{Saturación y lecturas múltiples}
+
+Cada píxel almacena un número limitado de electrones, denominado capacidad de pozo. Si la señal de una línea supera ese límite, el detector se satura. Para evitarlo, el tiempo de integración se divide en \(N_{\text{lect}}\) lecturas, cuyas señales se suman después:
+
+\begin{equation}
+N_{\text{lect}} = \left\lceil \frac{N_{e^-}}{0{,}8\,N_{\text{pozo}}} \right\rceil
+\label{eq:lecturas}
+\end{equation}
+
+Se toma \(N_{\text{pozo}}=80\,000\ e^-\), el mínimo especificado para el detector H2RG \cite{teledyne_hawaii2rg}, con un llenado máximo del 80\%. El mismo valor se aplica a todos los detectores como hipótesis simplificadora. La corriente de oscuridad se acumula durante toda la línea, mientras que los demás ruidos electrónicos se añaden en cada lectura.
+
 \subsubsection{Expresión Final de la SNR}
 
 Realizando el cociente entre señal y ruido, resulta la ecuación:
 
 \begin{equation}
-SNR = \frac{N_{e^-}}{\sqrt{N_{e^-} + \sigma_{\text{stray}}^2 + \sigma_{\text{dark}}^2 + \sigma_{\text{lectura}}^2 + \sigma_{\text{amp}}^2 + \sigma_{\text{vídeo}}^2 + \sigma_{\text{jitter}}^2 + \sigma_{\text{EMC}}^2 + \sigma_{\text{cuant}}^2}}
+SNR = \frac{N_{e^-}}{\sqrt{N_{e^-} + \sigma_{\text{dark}}^2 + N_{\text{lect}}\left(\sigma_{\text{stray}}^2 + \sigma_{\text{lectura}}^2 + \sigma_{\text{amp}}^2 + \sigma_{\text{vídeo}}^2 + \sigma_{\text{jitter}}^2 + \sigma_{\text{EMC}}^2 + \sigma_{\text{cuant}}^2\right)}}
 \end{equation}
 
 
@@ -648,7 +659,7 @@ En la práctica se suele referir el LTAN a valores redondeados (por ejemplo, 10:
 
 El argumento del perigeo describe la orientación de la elipse dentro del plano orbital. En las figuras se muestra como el ángulo entre el nodo ascendente y el punto de máximo acercamiento al cuerpo central (perigeo). Este parámetro determina dónde se producirán las distancias mínima y máxima de la órbita. Para satélites científicos en órbitas excéntricas, este valor se elige cuidadosamente para sobrevolar determinadas regiones a la altura mínima. 
 
-El barrido inicial se aproxima mediante órbitas circulares. La solución final se comprueba como órbita \textit{frozen} de pequeña excentricidad, en la que el argumento del perigeodetermina la geometría de observación.
+El barrido inicial se aproxima mediante órbitas circulares. La solución final se comprueba como órbita \textit{frozen} de pequeña excentricidad, en la que el argumento del perigeo determina la geometría de observación.
 
 \subsection{Anomalía Verdadera \texorpdfstring{($\nu$)}{(nu)}}
 

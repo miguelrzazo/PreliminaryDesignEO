@@ -35,7 +35,7 @@ graphicsCleanup = studyGraphicsDefaults();
 weekIndices=results.weekIndices; weeklyRates_Mbps=results.weeklyRates_Mbps;
 annualWeeklyMean_Mbps=results.annualWeeklyMean_Mbps; conditionNames=config.conditionNames;
 dailyConditions=results.dailyConditions; dailyRates_Mbps=results.dailyRates_Mbps;
-figure('Position', [100, 100, 1000, 600]);
+figure('Position', [100, 100, 1000, 600], 'Theme', 'light');
 hold on;
 primaryColor = [0, 0.4470, 0.7410];
 meanColor = [0.8500, 0.3250, 0.0980];
@@ -53,7 +53,7 @@ legend({'Velocidad promedio semanal', sprintf('Media anual (%.1f Mbps)', annualW
 hold off;
 outputDirectory = config.outputDirectory;
 exportgraphics(gcf, fullfile(outputDirectory, 'velmediasemanal.png'), 'Resolution', 150);
-figure('Position', [150, 150, 1000, 600]);
+figure('Position', [150, 150, 1000, 600], 'Theme', 'light');
 hold on;
 conditionColors = [
     0, 0.4470, 0.7410;

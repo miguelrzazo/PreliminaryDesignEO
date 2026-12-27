@@ -54,7 +54,7 @@ if ~isempty(results.nearestSolution)
     writetable(nearest,fullfile(config.outputDirectory,'nearest_rgt.csv'));
 end
 
-figure('Position',[100 100 700 420]);
+figure('Position',[100 100 700 420], 'Theme', 'light');
 semilogy(altitudes_km,residualDrift_km_day,'b-','LineWidth',1.2); hold on;
 for solutionIndex=1:size(solutions,1)
     [~,altitudeIndex]=min(abs(altitudes_km-solutions(solutionIndex,1)));

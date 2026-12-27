@@ -28,7 +28,7 @@ results.arcLatitudes_deg = arcLatitudes_deg;
 results.arcLongitudes_deg = arcLongitudes_deg;
 if ~config.writeOutputs, return; end
 if ~exist(config.outputDirectory,'dir'), mkdir(config.outputDirectory); end
-figureHandle = figure('Color', 'white', 'Position', [100 100 900 650]);
+figureHandle = figure('Color', 'white', 'Position', [100 100 900 650], 'Theme', 'light');
 mapAxes = geoaxes(figureHandle);
 hold(mapAxes, 'on');
 geolimits(mapAxes, [27 42], [-128 -115]);

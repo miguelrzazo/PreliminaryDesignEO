@@ -15,5 +15,5 @@ effectiveFov_deg = telescopeFov_deg * (1 + (telescopeCount == 2));
 actualFov_deg = 2 * atand(selectedSwaths_km ./ (2 * altitudes_km(:)));
 viableDiameters_mm = theoreticalDiameters_mm;
 viableDiameters_mm(~hasSwath | actualFov_deg > effectiveFov_deg) = NaN;
-if telescopeIndex == 1, viableDiameters_mm(viableDiameters_mm > 200) = NaN; end
+if telescopeIndex == 1, viableDiameters_mm(viableDiameters_mm > 80) = NaN; end
 end

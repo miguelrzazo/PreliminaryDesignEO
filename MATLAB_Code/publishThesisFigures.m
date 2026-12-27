@@ -19,43 +19,7 @@ cd(fullfile(src,'Pipeline')); writeMassPlots(q); cd(previousDirectory);
 prefix=sprintf('%dsat_%dtel_Det%d_%s',r.selected.Num_Satelites,r.selected.Num_Telescopios,r.selected.ID_Detector,r.selected.Tipo_Telescopio);
 copyfile(fullfile(src,'Pipeline','Masa_seca',['MasaSeca_Comparativa_' prefix '.jpg']),missionFigures,'f');
 copyfile(fullfile(src,'Pipeline','Masa_total',['MasaDesglose_' prefix '.pdf']),missionFigures,'f');
-for item = {'MTF','SNR'}
-    name = item{1};
-    if strcmp(name,'MTF'), band=2; detector=r.selected.ID_Detector; threshold=0.25; else, band=3; detector=r.selected.ID_Detector+3; threshold=400; end
-    file=sprintf('%s_Lambda%d_Detector%d_Telescopio%d_resultados.csv',name,band,detector,r.telescope_index);
-    t=readtable(fullfile(src,'Pipeline',name,file),'ReadRowNames',true);
-    h=str2double(erase(t.Properties.RowNames,'Alt_'));
-    d=str2double(erase(t.Properties.VariableNames,'Diam_'));
-    figure('Position',[100 100 900 700]);
-    imageHandle=imagesc(d,h,t{:,:}); set(imageHandle,'AlphaData',~isnan(t{:,:}));
-    set(gca,'Color','w','YDir','normal'); colormap(parula);
-    if strcmp(name,'MTF'), wavelength=2.01; else, wavelength=0.76; end
-    if strcmp(name,'MTF'), clim([threshold 0.35]); else, clim([threshold 2000]); end
-    cb=colorbar; cb.Label.String=name; cb.Label.Interpreter='latex'; cb.TickLabelInterpreter='latex';
-    title(sprintf('%s - Refractivo - Detector %d\n($\\lambda$ = %.2f $\\mu$m, Blanco: %s $< %g$)',name,r.selected.ID_Detector,wavelength,name,threshold),'Interpreter','latex','FontSize',14);
-    xlabel('Di\''ametro de Pupila (mm)','Interpreter','latex'); ylabel('Altura Orbital (km)','Interpreter','latex');
-    markDesign(r.selected.Diametro_Pupila_mm,r.selected.Altura_km);
-    saveFigure(fullfile(missionFigures,['design_point_' lower(name) '.pdf']));
-end
-
-% Retain the original coverage heatmap, with the current design point.
-file=sprintf('%d Satelite(s); %d Telescopio(s): %s; Detector %d',r.selected.Num_Satelites,r.selected.Num_Telescopios,r.selected.Tipo_Telescopio,r.selected.ID_Detector);
-coverage=readmatrix(fullfile(src,'Pipeline','coverage',['coverage_' file '.csv']));
-h=(200:10:1000).'; swath=20:10:500;
-assert(isequal(size(coverage),[numel(h),numel(swath)]),'eo:CoverageAxes','Unexpected coverage axes.');
-figure('Position',[100 100 1000 600]);
-hm=imagesc(swath,h,coverage); set(hm,'AlphaData',isfinite(coverage));
-set(gca,'Color','w','YDir','normal'); colormap(parula); clim([1 r.revisit_requirement_days]);
-cb=colorbar; cb.Label.String='Tiempo revisita (dias)'; cb.Label.Interpreter='latex'; hold on;
-plot(2*h*tand(10),h,'r--','LineWidth',1.5,'DisplayName','Limite FoV');
-for detectorCount=1:3
-    xline(detectorCount*2048*r.selected.GSD/1000,'k--',sprintf('%d Det',detectorCount),'HandleVisibility','off');
-end
-xlabel('Swath (km)','Interpreter','latex'); ylabel('Altura (km)','Interpreter','latex');
-title(sprintf('Tiempo Revisita - %s\n(Blanco: $> %g$ dias)',file,r.revisit_requirement_days),'Interpreter','latex');
-xlim([min(swath) max(swath)]); ylim([min(h) max(h)]); legend('Location','southeast','Interpreter','latex');
-markDesign(r.selected.Swath_Requerido_km,r.selected.Altura_km);
-saveFigure(fullfile(missionFigures,'design_point_coverage.pdf'));
+publishDesignPointFigures(src);
 
 % Use the original two h-D layouts, with the regional viability filter.
 writeRegionalSelection(v,payloadFigures,r.selected.Num_Satelites,r.selected.Num_Telescopios);
@@ -89,12 +53,6 @@ fprintf(fid,'\\bottomrule\n\\end{longtable}\n'); fclose(fid);
 fprintf('THESIS_FIGURES_COMPLETE: %d viable designs\n',height(v));
 end
 
-function markDesign(x,y)
-hold on; plot(x,y,'ro','MarkerFaceColor','r','MarkerSize',6,'HandleVisibility','off');
-text(x+8,y+60,'Punto de dise\~no','Interpreter','latex','FontSize',16, ...
-    'BackgroundColor','white','EdgeColor','black');
-plot([x+8,x],[y+50,y],'k-','LineWidth',1.5,'HandleVisibility','off');
-end
 function saveFigure(file)
 set(gcf,'Color','w'); exportgraphics(gcf,file,'ContentType','vector'); close(gcf);
 fprintf('Updated %s\n',file);
@@ -102,21 +60,22 @@ end
 function writeRegionalSelection(v,out,satellites,telescopes)
 v=v(v.Num_Satelites==satellites & v.Num_Telescopios==telescopes,:);
 names={'Refractivo','Korsch','Cassegrain','TMA'};
-figure('Position',[100 100 900 700]);
+figure('Position',[100 100 900 700], 'Theme', 'light');
 for detector=1:3
     subplot(3,1,detector); plotDetector(v,detector,names);
     title(sprintf('$h$ vs $D_{min}$ viable - Detector %d - Configuracion: %d satelite(s), %d telescopio(s) por satelite',detector,satellites,telescopes),'Interpreter','latex','FontSize',10);
 end
 saveFigure(fullfile(out,sprintf('HvsDmin_Viable_%dsat_%dtel.pdf',satellites,telescopes)));
-figure('Position',[100 100 700 500]); hold on;
-styles={'r--','g:','b-.'};
+figure('Position',[100 100 700 500], 'Theme', 'light'); hold on;
+styles={'ro','gs','b^'};
 for detector=1:3
     q=sortrows(v(v.ID_Detector==detector & strcmp(v.Tipo_Telescopio,'Refractivo'),:),'Altura_km');
-    plot(q.Altura_km,q.Diametro_Pupila_mm,styles{detector},'LineWidth',2,'DisplayName',sprintf('Detector %d',detector));
+    if isempty(q), continue; end
+    plot(q.Altura_km,q.Diametro_Pupila_mm,styles{detector},'LineWidth',2,'MarkerSize',8,'DisplayName',sprintf('Detector %d',detector));
 end
 title(sprintf('$h$ vs $D_{min}$ - Refractivo - Configuracion: %d satelite(s), %d telescopio(s) por satelite',satellites,telescopes),'Interpreter','latex','FontSize',10);
 xlabel('Altura orbital (km)','Interpreter','latex'); ylabel('$D_{min}$ Refractivo (mm)','Interpreter','latex');
-grid on; legend('Location','best','Interpreter','latex'); axis tight;
+grid on; legend('Location','best','Interpreter','latex'); axis padded;
 saveFigure(fullfile(out,sprintf('HvsDmin_Viable_Refractivo_Config_%dsat_%dtel.pdf',satellites,telescopes)));
 end
 function plotDetector(v,detector,names)
@@ -124,8 +83,15 @@ hold on;
 for telescope=1:numel(names)
     q=sortrows(v(v.ID_Detector==detector & strcmp(v.Tipo_Telescopio,names{telescope}),:),'Altura_km');
     if isempty(q), continue; end
-    plot(q.Altura_km,q.Diametro_Pupila_mm,'LineWidth',2,'DisplayName',names{telescope});
+    % Markers only: the altitudes between viable points are not viable.
+    plot(q.Altura_km,q.Diametro_Pupila_mm,'o','LineWidth',2,'MarkerSize',7,'DisplayName',names{telescope});
 end
 xlabel('Altura orbital (km)','Interpreter','latex','FontSize',9); ylabel('$D_{min}$ (mm)','Interpreter','latex','FontSize',9);
-legend('Location','northwest','Interpreter','latex'); grid on; axis tight;
+grid on;
+if any(v.ID_Detector==detector)
+    legend('Location','northwest','Interpreter','latex'); axis padded;
+else
+    text(0.5,0.5,'Sin soluciones viables','Units','normalized','HorizontalAlignment','center','Interpreter','latex');
+    set(gca,'XTick',[],'YTick',[]);
+end
 end
