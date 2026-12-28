@@ -24,7 +24,7 @@ acquiredSwath_km = pixelsPerLine*groundSampleDistance_m/1000;
 scenario = satelliteScenario(startTime, stopTime, sampleTime_s);
 groundStationObject = groundStation(scenario, 'Name', groundStationName, 'Latitude', groundStationLatitude_deg, ...
     'Longitude', groundStationLongitude_deg, 'MinElevationAngle', minimumElevation_deg);
-fprintf('Calculando RAAN para LTAN = %d:00...\n', localTimeAscendingNode_h);
+fprintf('Calculando RAAN para LTAN = %.1f h...\n', localTimeAscendingNode_h);
 try
     posSun = planetEphemeris(juliandate(startTime), 'Earth', 'Sun');
     sunRightAscension_deg = atan2d(posSun(2), posSun(1));
@@ -111,7 +111,7 @@ writetable(results.summary,fullfile(config.outputDirectory,['contacts_' char(con
 scriptDirectory = fileparts(mfilename('fullpath'));
 outputDirectory = config.outputDirectory;
 elapsedDays = days(timeVector - startTime);
-figure('Name', 'Estado de memoria de satélites', 'Visible', 'off');
+figure('Name', 'Estado de memoria de satélites', 'Visible', 'off', 'Theme', 'light');
 hold on;
 memoryLegendHandles = gobjects(satelliteCount+1,1);
 memoryLegendHandles(1) = plot([elapsedDays(1), elapsedDays(end)], [memoryCapacity_GB, memoryCapacity_GB], ...
@@ -138,7 +138,7 @@ if exist('worldmap', 'file') == 2
     catch
         coastlat = NaN; coastlon = NaN;
     end
-    figureHandle = figure('Name', 'Traza semanal', 'Visible', 'off');
+    figureHandle = figure('Name', 'Traza semanal', 'Visible', 'off', 'Theme', 'light');
     worldmap('north america');
     geoshow(coastlat, coastlon, 'Color', 'black');
     hold on;
@@ -162,6 +162,7 @@ function [trackLength_km, segmentLengths_km, latitudes_deg, longitudes_deg] = gr
     longitudes_deg = position(2, :);
     segmentLengths_km = zeros(1, numel(timeVector) - 1);
     for sampleIndex = 1:numel(segmentLengths_km)
+        if latitudes_deg(sampleIndex+1) <= latitudes_deg(sampleIndex), continue; end % Night side
         segmentLengths_km(sampleIndex) = clippedSegmentLength(latitudes_deg(sampleIndex), longitudes_deg(sampleIndex), ...
             latitudes_deg(sampleIndex + 1), longitudes_deg(sampleIndex + 1), bounds);
     end

@@ -18,5 +18,7 @@ config.telescopeFov_deg = 10;
 config.mtfRequirement = 0.25;
 config.snrRequirement = 400;
 config.maxDetectorCount = 3;
+config.maintenanceLowerFactor = 1 - 0.5/820;
+config.maintenanceUpperFactor = 1 + 0.5/820;
 config.writeOutputs = true;
 end

@@ -46,8 +46,9 @@ for i = 1:length(altitudes)
         Ne = (irradiance * pixel_area * eta * lambda_c * TDI * integration_time) / (h * c);
 
         % Ruido total
-        N_total = sqrt(Ndark^2 + Nread^2 + Npreamp^2 + Nvideo^2 + ...
-            Njitter^2 + Nemc^2 + Nquant^2 + Nnonlin^2 + Ne);
+        n_lecturas = max(1, ceil(Ne / 64000)); % pozo de 80 000 e- al 80 %
+        N_total = sqrt(Ndark^2 + n_lecturas * (Nread^2 + Npreamp^2 + Nvideo^2 + ...
+            Njitter^2 + Nemc^2 + Nquant^2 + Nnonlin^2) + Ne);
 
         % SNR
         SNR_value = 0.9 * Ne / N_total;

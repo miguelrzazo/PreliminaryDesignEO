@@ -6,7 +6,7 @@ function writeMtfResult(mtfGrid, wavelength_m, pixelSize_m, ...
 assert(isequal(size(mtfGrid), [numel(altitudes_km), numel(pupilDiameters_mm)]), ...
     'MTF matrix size does not match altitude/diameter axes.');
 % Keep plotting and file operations separate from numerical evaluation.
-figureHandle = figure('Visible', 'off', 'Position', [100, 100, 900, 700]);
+figureHandle = figure('Visible', 'off', 'Position', [100, 100, 900, 700], 'Theme', 'light');
 figureHandleCleanup = onCleanup(@() closeStudyFigure(figureHandle));
 imageHandle = imagesc(pupilDiameters_mm, altitudes_km, mtfGrid);
 

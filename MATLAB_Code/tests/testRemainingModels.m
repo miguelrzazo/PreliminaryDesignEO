@@ -66,9 +66,9 @@ verifyNotEmpty(testCase,actual.maintenance);
 end
 function testFirstInputOrderAndEmptyRows(testCase)
 [viable,theoretical]=selectMinimumDiameters([0.3 0.4;NaN NaN],[500 600;500 600], ...
-    [7 2;2 3],[200 520],[90 28],[20 40],6,1,1,0.25,400,7);
-verifyEqual(testCase,viable(1),90); verifyTrue(testCase,isnan(viable(2)));
-verifyEqual(testCase,theoretical(1),90);
+    [7 2;2 3],[200 520],[70 28],[20 40],6,1,1,0.25,400,7);
+verifyEqual(testCase,viable(1),70); verifyTrue(testCase,isnan(viable(2)));
+verifyEqual(testCase,theoretical(1),70);
 end
 function [data,params]=fixture()
 params=struct('alturas_orbitales',[400 520],'diametros_pupila',[28 90], ...

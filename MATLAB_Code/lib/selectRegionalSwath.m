@@ -8,7 +8,12 @@ for candidate_km = widths_km(:).'
     if isKey(cache,key)
         worst = cache(key);
     else
-        worst = regionalRevisit(altitude_km,satelliteCount,acquired_km,params);
+        % The repeat track only closes near its altitude: check the whole band.
+        worst = 0;
+        for factor = [params.maintenance_lower_factor,1,params.maintenance_upper_factor]
+            worst = max(worst,regionalRevisit(altitude_km*factor,satelliteCount,acquired_km,params));
+            if worst > params.Cov_Requirement, break; end
+        end
         cache(key) = worst;
     end
     if worst <= params.Cov_Requirement
@@ -26,7 +31,7 @@ psi = atand((1-params.solapamiento)*acquired_km/(2*altitude_km));
 worst = 0;
 for latitude = 25:2:49
     revisit = params.regionalRevisitSolver([a,0,inc,0,0],latitude,1,0, ...
-        satelliteCount,1,0,1,0,[1,params.Cov_Requirement],psi)/(1-params.cobertura_nubes);
+        satelliteCount,1,0,0,0,[1,2*params.Cov_Requirement],psi)/(1-params.cobertura_nubes);
     assert(isfinite(revisit) && revisit > 0,'eo:RegionalRevisit','Invalid regional revisit.');
     worst = max(worst,revisit);
     if worst > params.Cov_Requirement, return; end

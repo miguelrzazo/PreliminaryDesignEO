@@ -137,7 +137,7 @@ for config_idx = 1:size(configs, 1)
 
                     % 4. Condición específica para telescopio Refractivo (asumiendo telescopio_idx == 1)
                     % Preserve the existing 200 mm limit for the first telescope.
-                    if telescopio_idx == 1 && selected_dmin_mm > 200
+                    if telescopio_idx == 1 && selected_dmin_mm > 80
                         continue;
                     end
 

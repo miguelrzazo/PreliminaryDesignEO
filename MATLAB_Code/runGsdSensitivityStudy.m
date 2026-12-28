@@ -22,7 +22,7 @@ groundSampleDistances_m = sensitivityTable.GSD_m;
 constellationDryMass_kg=config.satelliteCount*sensitivityTable.Masa_Seca_Satelite_kg;
 constellationFuelMass_kg=config.satelliteCount*sensitivityTable.Masa_Combustible_kg;
 pupilDiameters_mm = sensitivityTable.Diametro_Pupila_mm;
-figureHandle = figure('Visible', 'off', 'Position', [100, 100, 900, 520]);
+figureHandle = figure('Visible', 'off', 'Position', [100, 100, 900, 520], 'Theme', 'light');
 yyaxis left;
 massBars = bar(groundSampleDistances_m, [constellationDryMass_kg, constellationFuelMass_kg], 0.72, 'stacked', 'LineWidth', 0.4);
 massBars(1).FaceColor = [0.25, 0.45, 0.70];
@@ -70,7 +70,8 @@ index = find(isfinite(mtf) & isfinite(snr),1);
 assert(~isempty(index),'eo:GsdOptics','No aperture satisfies MTF and SNR for GSD %g m.',gsd);
 diameter = diameters(index);
 dry = computeDryMass(diameter,config.telescopesPerSatellite);
-mass = computeTotalMass(config.altitude_km,dry.dryMass_kg,dry.satelliteArea_m2);
+mass = computeTotalMass(config.altitude_km,dry.dryMass_kg,dry.satelliteArea_m2, ...
+    config.maintenanceLowerFactor,config.maintenanceUpperFactor);
 detectors = max(config.telescopesPerSatellite, ...
     ceil(config.swath_km*1000/(gsd*config.detectorPixelCount)));
 availableSwath = min(detectors*gsd*config.detectorPixelCount/1000, ...

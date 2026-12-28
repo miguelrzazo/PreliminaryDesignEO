@@ -23,6 +23,8 @@ model.spectralBandwidth_um = 20e-3;
 model.referenceRadiance_W_m2_sr_um = 100;
 model.tdiStages = 1;
 model.snrMargin = 0.9;
+% H2RG minimum well (80 000 e-) at 80 % fill, applied to every detector.
+model.usableWell_e = 0.8*80000;
 model.noiseRms_e = struct('dark',50, 'read',100, 'preamplifier',5, ...
     'video',10, 'jitter',5, 'electromagnetic',5, 'quantization',2, 'nonlinearity',2);
 planckConstant_J_s = 6.626e-34;
@@ -40,9 +42,13 @@ photoelectrons = (irradiance_W_m2 * pixelArea_m2 * quantumEfficiency * ...
 
 % Independent noise variances add; photoelectrons supply shot-noise variance.
 noise = model.noiseRms_e;
-fixedNoiseVariance_e2 = noise.dark^2 + noise.read^2 + noise.preamplifier^2 + ...
+% The line time is split into enough reads to avoid saturation. Dark noise covers
+% the whole line; the remaining terms are added once per read.
+readCounts = max(1,ceil(photoelectrons / model.usableWell_e));
+readNoiseVariance_e2 = noise.read^2 + noise.preamplifier^2 + ...
     noise.video^2 + noise.jitter^2 + noise.electromagnetic^2 + ...
     noise.quantization^2 + noise.nonlinearity^2;
+fixedNoiseVariance_e2 = noise.dark^2 + readCounts * readNoiseVariance_e2;
 totalNoiseRms_e = sqrt(fixedNoiseVariance_e2 + photoelectrons);
 snrGrid = model.snrMargin * photoelectrons ./ totalNoiseRms_e;
 snrGrid(snrGrid < snrRequirement) = NaN;

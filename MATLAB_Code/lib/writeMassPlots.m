@@ -21,7 +21,7 @@ for configurationIndex = 1:height(configurations)
     plotData = resultsTable(configurationMask, :);
     plotData = sortrows(plotData, 'Altura_km');
     if isempty(plotData), continue; end
-    dryMassFigure = figure('Visible', 'off', 'Position', [100, 100, 900, 600]);
+    dryMassFigure = figure('Visible', 'off', 'Position', [100, 100, 900, 600], 'Theme', 'light');
     dryMassFigureCleanup = onCleanup(@() closeStudyFigure(dryMassFigure));
     hold on;
     plot(plotData.Altura_km, plotData.Masa_Seca_TM_kg, '--o', 'LineWidth', 1.5, 'DisplayName', 'Estimacion (Thematic Mapper)');
@@ -47,7 +47,7 @@ for configurationIndex = 1:height(configurations)
     saveas(dryMassFigure, fullfile(dryMassDirectory, dryMassFilename));
     exportgraphics(dryMassFigure, fullfile(dryMassDirectory, strrep(dryMassFilename, '.jpg', '.pdf')), 'ContentType', 'vector');
     close(dryMassFigure);
-    totalMassFigure = figure('Visible', 'off', 'Position', [100, 100, 900, 600]);
+    totalMassFigure = figure('Visible', 'off', 'Position', [100, 100, 900, 600], 'Theme', 'light');
     totalMassFigureCleanup = onCleanup(@() closeStudyFigure(totalMassFigure));
     hold on;
     if ismember('Es_Viable', plotData.Properties.VariableNames)
@@ -72,11 +72,11 @@ for configurationIndex = 1:height(configurations)
     end
     if any(viableMask)
         plot(plotData.Altura_km(viableMask), plotData.Masa_Total_Satelite_kg(viableMask), ...
-            'r-d', 'LineWidth', 2, 'MarkerSize', 7, 'MarkerFaceColor', 'r', 'DisplayName', 'Masa total (puntos viables)');
+            'rd', 'LineWidth', 2, 'MarkerSize', 7, 'MarkerFaceColor', 'r', 'DisplayName', 'Masa total (puntos viables)');
         plot(plotData.Altura_km(viableMask), plotData.Masa_Seca_Satelite_kg(viableMask), ...
-            'b--s', 'LineWidth', 1.5, 'DisplayName', 'Masa seca (viable)');
+            'bs', 'LineWidth', 1.5, 'DisplayName', 'Masa seca (viable)');
         plot(plotData.Altura_km(viableMask), plotData.Masa_Combustible_kg(viableMask), ...
-            'g:^', 'LineWidth', 1.5, 'DisplayName', 'Masa combustible (viable)');
+            'g^', 'LineWidth', 1.5, 'DisplayName', 'Masa combustible (viable)');
         [minimumMass_kg, minimumIndex] = min(plotData.Masa_Total_Satelite_kg(viableMask));
         viableAltitudes_km = plotData.Altura_km(viableMask);
         minimumAltitude_km = viableAltitudes_km(minimumIndex);

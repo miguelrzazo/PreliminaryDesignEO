@@ -1,2 +1,2 @@
-NominalAltitude_km,EndAltitude_km,SimulatedMaintenanceManoeuvres,NaturalDecay_days,DeorbitPerigee_km,DeorbitDeltaV_ms,MaintenanceFuel_kg,DeorbitFuel_kg,TotalSatelliteMass_kg,TotalConstellationMass_kg
-690,699.944708247484,2,3868.92315876543,391.43390531243,84.067384052837,0.0503044085462734,0.146060824196819,3.53807003274309,7.07614006548619
+NominalAltitude_km,EndAltitude_km,SimulatedMaintenanceManoeuvres,NaturalDecay_days,DeorbitPerigee_km,DeorbitDeltaV_ms,MaintenanceFuel_kg,DeorbitFuel_kg,PhasingDeltaV_ms,PhasingFuel_kg,TotalSatelliteMass_kg,TotalConstellationMass_kg
+820,820.120474965213,12,21053.1585201906,250.537844840697,154.886012693344,0.0175764440733041,0.454358646993108,10.3201320246699,0.0292703923930636,6.05071798345948,12.101435966919

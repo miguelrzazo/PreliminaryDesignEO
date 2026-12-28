@@ -42,8 +42,8 @@ verifyEqual(testCase,grid(:,1:2),ones(2,2));
 verifyTrue(testCase,all(isnan(grid(:,3))));
 
     function revisit_days = recordSolver(orbitalElements,varargin)
-        verifyEqual(testCase,cell2mat(varargin(1:8)),[25 1 0 2 1 0 1 0]);
-        verifyEqual(testCase,varargin{9},[1 7]);
+        verifyEqual(testCase,cell2mat(varargin(1:8)),[25 1 0 2 1 0 0 0]);
+        verifyEqual(testCase,varargin{9},[1 14]);
         verifyEqual(testCase,orbitalElements([2 4 5]),[0 0 0]);
         solverCalls(end+1,:) = [orbitalElements(1),varargin{10}];
         revisit_days = 1;

@@ -76,22 +76,22 @@ config=gsdSensitivityInputs(report.selected); config.writeOutputs=false;
 config.outputDirectory=fullfile(tempdir,'unused-gsd-output');
 actual=runGsdSensitivityStudy(config); samples=actual.summary;
 nominal=samples(samples.GSD_m==80,:);
-verifyEqual(testCase,samples.Altura_km,repmat(690,height(samples),1));
+verifyEqual(testCase,samples.Altura_km,repmat(report.selected.Altura_km,height(samples),1));
 verifyEqual(testCase,nominal.Diametro_Pupila_mm,report.selected.Diametro_Pupila_mm);
 verifyEqual(testCase,nominal.Masa_Total_Constelacion_kg, ...
     report.selected.Masa_Total_Constelacion_kg,'RelTol',1e-10);
 verifyGreaterThanOrEqual(testCase,samples.MTF,config.mtfRequirement);
 verifyGreaterThanOrEqual(testCase,samples.SNR,config.snrRequirement);
 verifyLessThanOrEqual(testCase,diff(samples.Diametro_Pupila_mm),zeros(height(samples)-1,1));
-verifyEqual(testCase,samples.Detectores_Necesarios(1),4);
-verifyFalse(testCase,samples.Cumple_Limite_Detectores_y_FoV(1));
-verifyTrue(testCase,all(samples.Cumple_Limite_Detectores_y_FoV(2:end)));
+verifyEqual(testCase,samples.Detectores_Necesarios(1:2),[5;4]);
+verifyFalse(testCase,any(samples.Cumple_Limite_Detectores_y_FoV(1:2)));
+verifyTrue(testCase,all(samples.Cumple_Limite_Detectores_y_FoV(3:end)));
 for sampleIndex=1:height(samples)
     gsd=samples.GSD_m(sampleIndex); diameter=samples.Diametro_Pupila_mm(sampleIndex);
     smallerMtf=computeMtfGrid(2.01e-6,config.pixelSize_m,config.detectorMtf, ...
-        config.alignmentMtf,gsd,0,690,diameter-1,0);
+        config.alignmentMtf,gsd,0,report.selected.Altura_km,diameter-1,0);
     smallerSnr=computeSnrGrid(0.76e-6,config.pixelSize_m,config.quantumEfficiency, ...
-        config.transmittance,gsd,0,690,diameter-1,0);
+        config.transmittance,gsd,0,report.selected.Altura_km,diameter-1,0);
     verifyTrue(testCase,smallerMtf<config.mtfRequirement || smallerSnr<config.snrRequirement);
 end
 end

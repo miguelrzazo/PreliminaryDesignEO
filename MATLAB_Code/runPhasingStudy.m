@@ -31,8 +31,8 @@ results.accumulatedPhase_rad=driftRate_rad_s*time_s;
 results.displayedDeploymentTime_s=time_s(end)+config.timeStep_s;
 if ~config.writeOutputs, return; end
 if ~exist(config.outputDirectory,'dir'), mkdir(config.outputDirectory); end
-figure('Name','Simulación de Desfase Orbital','NumberTitle','off'); hold on; axis equal; grid on;
-[x,y,z]=sphere;
+figure('Name','Simulación de Desfase Orbital','NumberTitle','off','Theme','light'); hold on; axis equal; grid on;
+[x,y,z]=sphere(60);
 surf(x*earthRadius_m/1e3,y*earthRadius_m/1e3,z*earthRadius_m/1e3, ...
     'FaceColor','#0077be','EdgeColor','none','DisplayName','Tierra');
 angles_rad=linspace(0,2*pi,300);
@@ -42,8 +42,8 @@ phaseCurve_m=phaseSemimajorAxis_m*(1-phaseEccentricity^2)./(1+phaseEccentricity*
 plot(phaseCurve_m/1e3.*cos(angles_rad),phaseCurve_m/1e3.*sin(angles_rad),'b', ...
     'LineWidth',1.5,'DisplayName','Orbita de fase');
 firstSatellite=plot(NaN,NaN,'go','MarkerFaceColor','g','DisplayName','Satelite 1');
-phaseVehicle=plot(NaN,NaN,'ro','MarkerFaceColor','r','DisplayName','Etapa/Satelite 2');
-secondSatellite=plot(NaN,NaN,'mo','MarkerFaceColor','m','DisplayName','Satelite 2 (Desplegado)');
+phaseVehicle=plot(NaN,NaN,'ro','MarkerFaceColor','r','DisplayName','Satelite 2 (en fase)');
+secondSatellite=plot(NaN,NaN,'mo','MarkerFaceColor','m','DisplayName','Satelite 2 (posicion final)');
 titleHandle=title('Inicio de Mision','Interpreter','latex','FontSize',14);
 legend('Location','northeastoutside','AutoUpdate','off','Interpreter','latex');
 xlim([-1.2 1.2]*phaseApogeeRadius_m/1e3); ylim([-1.2 1.2]*phaseApogeeRadius_m/1e3);

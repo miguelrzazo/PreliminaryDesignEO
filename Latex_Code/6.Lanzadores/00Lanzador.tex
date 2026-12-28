@@ -1,4 +1,4 @@
-\chapter{Lanzadores}
+\chapter{Lanzadores}\label{ch:lanzador}
 \minitoc
 
 La selección del vehículo de lanzamiento para misiones de pequeños satélites requiere priorizar la viabilidad económica mediante servicios de lanzamiento compartido. Esta modalidad permite distribuir los costes de lanzamiento entre múltiples operadores, reduciendo los gastos para cargas útiles pequeñas \cite{spacex2022}.
@@ -96,7 +96,7 @@ El Centro Espacial de Guayana ofrece azimuts de lanzamiento entre -11° y 90°, 
     \end{minipage}
 \end{figure}
 
-La decisión final recae en el \textbf{Falcon 9} como lanzador principal por precio publicado, disponibilidad de misiones \textit{Transporter} a SSO, historial operativo y compatibilidad con dispensadores para cargas pequeñas. Su etapa superior (LOX/RP-1) ofrece una ventana de reencendido de hasta 6 horas, permitiendo ajustes finos de la órbita y el despliegue secuencial de ambos satélites. El programa de lanzamiento compartido permite situar el coste de lanzamiento en torno a los 6\,500 USD/kg \cite{spacex2022, payloadspace2023}.
+La decisión final recae en el \textbf{Falcon 9} como lanzador principal por precio publicado, disponibilidad de misiones \textit{Transporter} a SSO, historial operativo y compatibilidad con dispensadores para cargas pequeñas. Su etapa superior (LOX/RP-1) ofrece una ventana de reencendido de hasta 6 horas, lo que permite ajustes finos de la órbita antes del despliegue de ambos satélites. El programa de lanzamiento compartido permite situar el coste de lanzamiento en torno a los 6\,500 USD/kg \cite{spacex2022, payloadspace2023}.
 
 La base de lanzamiento de \textbf{Vandenberg SFB}, que es una base muy utilizada para lanzamientos a órbitas polares o heliosíncronas, permitirá lanzar dicho vehículo a la órbita requerida, y ya está adaptada para el lanzador elegido. Esto evita sobrecostes al existir ya en el lugar la infraestructura, logística, cadena de suministro y personal cualificado para el lanzamiento del Falcon 9.
 \newpage
@@ -118,7 +118,7 @@ Para validar este lanzamiento se puede calcular el azimut inicial de lanzamiento
     \cos (i) = \sin(Az) \cdot \cos(\theta)
 \end{equation}
 
-Siendo $i= 98,15 \degree$ la inclinación de interés, $\theta=34,7 \degree$, la latitud a la que se sitúa la base de lanzamiento de Vandenberg SFB, se obtiene un azimut $Az \approx 190 \degree$. Este valor es compatible con los rangos disponibles de la base de lanzamiento \cite{karabeyoglu2018lecture7} y aplica por igual al Falcon 9 y al Firefly Alpha, puesto que ambos parten de Vandenberg hacia la misma órbita SSO y comparten, por tanto, la misma inclinación.
+Siendo $i= 98,69 \degree$ la inclinación de interés, $\theta=34,7 \degree$, la latitud a la que se sitúa la base de lanzamiento de Vandenberg SFB, se obtiene un azimut $Az \approx 191 \degree$. Este valor es compatible con los rangos disponibles de la base de lanzamiento \cite{karabeyoglu2018lecture7} y aplica por igual al Falcon 9 y al Firefly Alpha, puesto que ambos parten de Vandenberg hacia la misma órbita SSO y comparten, por tanto, la misma inclinación.
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.7\linewidth]{6.Lanzadores/azimuth.jpg}
@@ -128,39 +128,41 @@ Siendo $i= 98,15 \degree$ la inclinación de interés, $\theta=34,7 \degree$, la
 
 \subsubsection{Despliegue de dos satélites en órbita}
 
-Ambos satélites comparten el mismo plano orbital SSO y los mismos parámetros orbitales, y solo se diferencian en su anomalía, con un desfase de 180° sobre la órbita. Para lograr esta configuración, la etapa superior del lanzador ejecuta una estrategia de fase en tres maniobras:
+Ambos satélites comparten el mismo plano orbital SSO y los mismos parámetros orbitales, y solo se diferencian en su anomalía, con un desfase de 180° sobre la órbita. En un lanzamiento compartido, la etapa superior no permanece en órbita el tiempo necesario para crear ese desfase. Por ello, el lanzador libera los dos satélites juntos y uno de ellos se desplaza con su propio sistema de propulsión:
 \begin{enumerate}
-    \item Inserción orbital y primer despliegue. El lanzador coloca la etapa superior y los satélites en la órbita objetivo, que en este caso es una SSO circular a 690 km de altitud. Inmediatamente tras alcanzar la órbita, se procede al despliegue del primer satélite, que comienza su operación en la trayectoria planificada.
+    \item Inserción y despliegue. El lanzador coloca ambos satélites en la órbita objetivo, una SSO a 820 km de altitud. El primero permanece en ella.
 
-    \item Maniobra de fase: tras el primer despliegue, la etapa superior ejecuta una maniobra para elevar temporalmente el apogeo de su órbita. Al aumentar el apogeo aumenta también el semieje mayor y, por tanto, el periodo orbital de la etapa respecto al del satélite ya desplegado. Esta diferencia de periodo hace que la etapa acumule, en cada revolución, un desfase angular
+    \item Maniobra de fase. El segundo satélite eleva su apogeo hasta 840 km. Al aumentar el semieje mayor aumenta también su periodo orbital, y en cada revolución acumula un retraso angular
     \begin{equation}
         \Delta\varphi = 2\pi\,\frac{T_{\text{fase}} - T_{\text{circular}}}{T_{\text{circular}}}
     \end{equation}
-    respecto al primer satélite, hasta alcanzar la separación de 180° buscada.
+    respecto al primer satélite.
 
-    \item Recircularización y segundo despliegue: una vez alcanzada la separación angular de 180°, la etapa superior realiza una nueva maniobra para regresar a la órbita circular de operación de 690 km. Esta recircularización iguala el periodo del segundo satélite con el del primero y evita que el desfase siga creciendo durante la operación nominal.
+    \item Recircularización. Al alcanzar los 180°, el segundo satélite regresa a la órbita de 820 km. Los periodos se igualan y el desfase deja de crecer.
 \end{enumerate}
 
-A continuación se presenta una simulación en la que, mediante esta maniobra, se consigue el desfase deseado en 38{,}6 horas, por medio de una órbita de fase con perigeo en 690 km y apogeo ligeramente más elevado, en 830 km:
+La tabla~\ref{tab:phasing} recoge el resultado de la simulación. La maniobra dura unos 17 días y requiere \(10{,}32\ \mathrm{m/s}\), suma del encendido que eleva el apogeo y del que lo recupera. El combustible correspondiente se añade al presupuesto de masa en el apartado de fin de misión del capítulo~\ref{ch:mision}. Un apogeo mayor acortaría la espera a cambio de más combustible.
+
+\begin{table}[H]
+\centering
+\caption{Maniobra de fase del segundo satélite.}
+\label{tab:phasing}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Magnitud & Valor \\
+\midrule
+Periodo de la órbita final & 101,30 min \\
+Periodo de la órbita de fase & 101,51 min \\
+Revoluciones en la órbita de fase & 239,9 \\
+Tiempo hasta 180° & 16,9 días (405,8 h) \\
+\(\Delta V_{\mathrm{fase}}\) & 10,32 m/s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \begin{figure}[H]
     \centering
-    \begin{minipage}[t]{0.48\textwidth}
-        \centering
-        \begin{lstlisting}[basicstyle=\tiny\ttfamily]
-            >> phaseinjection
-            --- Análisis de la Maniobra de Fase ---
-            Periodo de la órbita final: 97.31 minutos
-            Periodo de la órbita de fase: 99.40 minutos
-            Tiempo requerido para un desfase de 180: 38.56 horas
-            Número de órbitas en la trayectoria de fase: 23.28
-            -------------------------------------------
-        \end{lstlisting}
-    \end{minipage}
-    \hfill
-    \begin{minipage}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{6.Lanzadores/phasing.jpg}
-        \caption{Órbita de fase para el despliegue de los satélites.\\Fuente: Elaboración propia.}
-        \label{fig:phasing}
-    \end{minipage}
+    \includegraphics[width=0.6\linewidth]{6.Lanzadores/phasing.jpg}
+    \caption{Órbita de fase para la separación de los satélites.\\Fuente: Elaboración propia.}
+    \label{fig:phasing}
 \end{figure}

@@ -25,7 +25,8 @@ end
 
 function testRegionalWorstLatitudeControlsWidth(testCase)
 params = struct('GSD',80,'Cov_Requirement',7,'solapamiento',.05, ...
-    'cobertura_nubes',0,'regionalRevisitSolver',@worstAt41);
+    'cobertura_nubes',0,'maintenance_lower_factor',1,'maintenance_upper_factor',1, ...
+    'regionalRevisitSolver',@worstAt41);
 cache = containers.Map('KeyType','char','ValueType','double');
 [width,revisit] = selectRegionalSwath(690,2,2,[190 240],params,cache);
 verifyEqual(testCase,width,240);
@@ -33,6 +34,20 @@ verifyEqual(testCase,revisit,6);
     function days = worstAt41(elements,latitude,varargin)
         acquired = 2*(elements(1)/1000-6378.137)*tand(varargin{9})/.95;
         if latitude==41 && acquired<240-1e-8, days=8; else, days=6; end
+    end
+end
+
+function testRegionalSwathMustHoldAcrossAltitudeBand(testCase)
+% Only the upper edge of the band rejects the narrow swath.
+params = struct('GSD',80,'Cov_Requirement',7,'solapamiento',.05, ...
+    'cobertura_nubes',0,'maintenance_lower_factor',1-.5/820, ...
+    'maintenance_upper_factor',1+.5/820,'regionalRevisitSolver',@failsAtTop);
+cache = containers.Map('KeyType','char','ValueType','double');
+verifyEqual(testCase,selectRegionalSwath(820,2,2,[270 280],params,cache),280);
+    function days = failsAtTop(elements,~,varargin)
+        height_km = elements(1)/1000-6378.137;
+        acquired = 2*height_km*tand(varargin{9})/.95;
+        if height_km>820.4 && acquired<275, days=8; else, days=6; end
     end
 end
 

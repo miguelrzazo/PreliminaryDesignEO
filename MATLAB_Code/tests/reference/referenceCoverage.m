@@ -6,7 +6,7 @@ J2 = 1.082629989052e-3; % Achatamiento J2
 SSO_nodal_rate = 360/(365.2421897*24*3600) * (pi/180); % Tasa de precesión para SSO [rad/s]
 
 lat = 25;
-dayLimit = [1, Cov_Requirement];
+dayLimit = [1, 2*Cov_Requirement];
 coverage_days = zeros(length(alturas_orbitales), length(swaths_km));
 % --- Bucle Principal de Cálculo ---
 for h = 1:length(alturas_orbitales)
@@ -46,7 +46,7 @@ for h = 1:length(alturas_orbitales)
         % Se pasa a RevisitCalc como el parámetro de FoV equivalente.
         half_fov_angle = atand(effective_swath / (2 * height)); % psi [grados]
         try
-            maxRevisit = revisitSolver(coes, lat, 1, 0, N_sat, 1, 0, 1, 0, dayLimit, half_fov_angle);
+            maxRevisit = revisitSolver(coes, lat, 1, 0, N_sat, 1, 0, 0, 0, dayLimit, half_fov_angle);
             % Penalización media del enunciado: cobertura_nubes = 1/6.
             final_revisit = maxRevisit / (1 - cobertura_nubes);
             if final_revisit > Cov_Requirement

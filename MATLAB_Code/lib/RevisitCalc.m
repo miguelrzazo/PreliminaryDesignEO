@@ -24,6 +24,8 @@ function [ maxRevisit, meanRevisit, flag ] = RevisitCalc( coes, lat, f_p, f_e, n
 % Written by Nicholas H. Crisp and Sabrina Livadiotti
 %
 % This file is part of the RevisitTime toolkit.
+% Modified for this thesis by Miguel Rosa Zazo, 2026-07-03: the pass horizon uses
+% dayLimit(end), so that dayLimit can be given as a [start, end] vector.
 %
 % This program is free software: you can redistribute it and/or modify it
 % under the terms of the GNU General Public License as published by

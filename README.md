@@ -2,7 +2,7 @@
 
 An aerospace engineering bachelor's thesis on the preliminary design of a small-satellite constellation for CO₂/O₂ observation over the continental United States. The project connects optical performance and regional coverage requirements to orbit selection, spacecraft mass, propulsion, communications and onboard storage.
 
-**[Read the latest built thesis (PDF, in Spanish)](TFG_Miguel_Rosa.pdf)** — 210 pages, built on 9 November 2026.
+**[Read the latest built thesis (PDF, in Spanish)](TFG_Miguel_Rosa.pdf)** — 210 pages.
 
 MATLAB supplies the thesis calculations. A later Python/Orekit extension recomputes the design trade space and explores the resulting mission through propagated orbits and interactive visualizations. Its orbital coverage model is evaluated separately from the thesis model.
 
@@ -11,20 +11,20 @@ MATLAB supplies the thesis calculations. A later Python/Orekit extension recompu
 | Parameter | Thesis result |
 | --- | --- |
 | Constellation | Two satellites, phased by 180° |
-| Orbit | Sun-synchronous frozen orbit at 690 km; 06:00 LTAN |
-| Payload per satellite | Two refractive telescopes, 38 mm pupil, two H2RG detectors |
+| Orbit | Sun-synchronous frozen orbit at 820 km (±0.5 km); 13:30 LTAN, ascending daytime passes only |
+| Payload per satellite | Two refractive telescopes, 45 mm pupil, two H2RG detectors |
 | Ground sampling distance | 80 m |
-| Acquired swath | 240 km |
-| Maximum effective regional revisit | 6.642 days on the sampled latitude grid |
-| Mass per satellite | 3.538 kg, including maintenance and deorbit reserves |
-| Minimum downlink rate | Approximately 5.024 Mbps |
-| Maximum required onboard storage | Approximately 1.327 GB |
+| Acquired swath | 280 km |
+| Maximum effective regional revisit | 6.00 days on the sampled latitude grid |
+| Mass per satellite | 6.051 kg, including maintenance, phasing and deorbit reserves |
+| Minimum downlink rate | Approximately 2.200 Mbps |
+| Maximum required onboard storage | Approximately 0.645 GB |
 
 These are preliminary design estimates. The revisit result uses the thesis's mean cloud correction, rather than measured weather sequences. The 80 m requirement is a spatial design assumption, not a demonstration of atmospheric CO₂ retrieval performance. The 10 Mbps S-band reference is documented for ASF AS1 equipment; the simulated contacts use NOAA/Fairbanks coordinates, and station service availability remains an assumption.
 
 ## Engineering implementation
 
-The MATLAB analysis combines SNR and MTF constraints with detector geometry, telescope field of view, regional revisit, dry mass and maintenance propellant. The selected solution then feeds the frozen-orbit, contact, memory and end-of-life studies. Pipeline selection mass includes maintenance propellant; the final mission mass also includes the deorbit reserve.
+The MATLAB analysis combines SNR and MTF constraints with detector geometry, telescope field of view, regional revisit, dry mass and maintenance propellant. The selected solution then feeds the frozen-orbit, contact, memory and end-of-life studies. Pipeline selection mass includes maintenance propellant; the final mission mass also includes the phasing and deorbit reserves.
 
 The implementation was subsequently reorganized and optimized:
 
@@ -87,4 +87,4 @@ The root [TFG_Miguel_Rosa.pdf](TFG_Miguel_Rosa.pdf) is the versioned deliverable
 
 ## License
 
-Code is MIT-licensed. Thesis text and figures are all rights reserved; see [LICENSE.md](LICENSE.md).
+The author's code is MIT-licensed. The bundled RevisitTime toolkit in `MATLAB_Code/` is GPL-3.0-or-later. Thesis text and figures are all rights reserved; see [LICENSE.md](LICENSE.md).
